@@ -211,7 +211,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
       <div class="hero-top">
         <img src="assets/compass.webp" alt="">
         <div>
-          <div class="cls">AP MANAGEMENT · 部下AI</div>
+          <div class="cls" id="hero-cls">AP MANAGEMENT · 部下AI</div>
           <h2 id="hero-name">AI新人</h2>
           <span class="title" id="hero-title">見習いクルー</span>
         </div>
@@ -224,7 +224,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
         <div><small>受けた相談</small><b id="h-consults">–<em>件</em></b></div>
       </div>
       <div class="quests"><div class="qh">NEXT QUEST · 次に目指すこと</div><ul id="quests"></ul></div>
-      <div class="gear"><span class="k">装備中のナレッジ</span><span>梅原流マネジメントの基本</span><span>DM虎の巻</span><span id="gear-buzz">バズの型 0</span></div>
+      <div class="gear" id="gear"><span class="k">装備中のナレッジ</span><span>梅原流マネジメントの基本</span><span>DM虎の巻</span><span>バズの型 0</span></div>
     </div>
 
     <div class="panel">
@@ -280,11 +280,11 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
   <section class="panel mt">
     <div class="ph"><h2>しくみ</h2><span class="en">HOW IT WORKS</span></div>
     <div class="flow">
-      <div><b><i>1</i>APが相談</b>LINEで数字報告・DMのスクショ・アカウント運用の相談を送る</div>
-      <div><b><i>2</i>AI新人が考える</b>学習ノート・虎の巻・マネジメントの基本・バズの型を読んで返す</div>
+      <div><b><i>1</i><span id="flow-who">APが相談</span></b>LINEで数字報告・DMのスクショ・アカウント運用の相談を送る</div>
+      <div><b><i>2</i>AI新人が考える</b>業務パック（業務の種類とナレッジ）・マネジメントの基本・学習ノートを読んで返す</div>
       <div><b><i>3</i>上司が確認</b>フェーズに応じて上司が承認・修正。修正はそのまま学びになる</div>
       <div><b><i>4</i>夜に自己学習</b>相談ログ・1on1や研修の議事録・市場の最新情報から学ぶ</div>
-      <div><b><i>5</i>育ってフェーズUP</b>修正なしが3回続くと、その業務を任せられる範囲が広がる</div>
+      <div><b><i>5</i>育ってフェーズUP</b>修正なしが3回続くと、その業務を任せられる範囲が広がる。業務パックを差し替えれば別の業務も任せられる</div>
     </div>
   </section>
 
@@ -337,7 +337,11 @@ function renderHero(d) {
   $('h-self').innerHTML = (d.totals.selfRate == null ? '–' : d.totals.selfRate) + '<em>%</em>';
   $('h-rules').innerHTML = d.rules.total + '<em>件</em>';
   $('h-consults').innerHTML = d.totals.consults + '<em>件</em>';
-  $('gear-buzz').textContent = 'バズの型 ' + ((d.buzz && d.buzz.active) || 0);
+  const pk = d.pack || {};
+  $('hero-cls').textContent = '業務パック：' + (pk.name || 'APマネジメント') + ' · 部下AI';
+  const know = ['梅原流マネジメントの基本'].concat((pk.knowledge || []).map(k => k.replace(/^AI新人ナレッジ：/, '').replace(/（.*?）$/, ''))).concat(['バズの型 ' + ((d.buzz && d.buzz.active) || 0)]);
+  $('gear').innerHTML = '<span class="k">装備中のナレッジ</span>' + know.map(k => `<span>${esc(k)}</span>`).join('');
+  if (pk.who) $('flow-who').textContent = pk.who.replace(/（.*?）/, '') + 'が相談';
   // 次に目指すこと：昇格に近い業務と、Lvアップに近い能力値から3つ
   const q = [];
   d.phases.filter(p => p.phase < 4).forEach(p => q.push({ t: `${p.area}をフェーズ${p.phase + 1}へ`, s: `修正なしをあと${3 - p.streak}回`, left: 3 - p.streak, xp: '+30 EXP' }));
@@ -387,7 +391,8 @@ function radar(el, rows) {
 
 function renderSkills(d) {
   const byType = d.totals.byType || {}, byArea = d.rules.byArea || {};
-  const desc = { '数字報告': '動画投稿・DM獲得数の報告を受けて次の一手', 'DM相談': 'DMの流れを読んで返信案と添削', 'アカウント運用相談': '投稿の伸びの原因と次の投稿' };
+  const desc = Object.assign({ '数字報告': '動画投稿・DM獲得数の報告を受けて次の一手', 'DM相談': 'DMの流れを読んで返信案と添削', 'アカウント運用相談': '投稿の伸びの原因と次の投稿' },
+    Object.fromEntries(((d.pack || {}).types || []).filter(t => !['数字報告', 'DM相談', 'アカウント運用相談'].includes(t.name)).map(t => [t.name, t.desc])));
   $('skills').innerHTML = d.phases.map(p => {
     const medal = p.phase >= 4 ? '<img src="assets/medal_gold.webp" alt="金メダル">' : p.phase >= 3 ? '<img src="assets/medal_silver.webp" alt="銀メダル">' : `<div class="ph-badge">P${p.phase}</div>`;
     return `<div class="panel skill">
