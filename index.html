@@ -183,6 +183,21 @@ table.data td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:rig
 .report p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink)}
 .deco{position:absolute;right:18px;top:-36px;width:92px;pointer-events:none}
 
+/* Notionへのリンク */
+.nlink{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--red);text-decoration:none;background:var(--red-wash);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.nlink::before{content:"N";display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:9.5px;font-weight:600}
+.nlink:hover{background:var(--red);color:#fff}
+.ph .links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.top .nlink{font-size:13px;padding:6px 14px;box-shadow:var(--shadow);background:#fff;border:2px solid var(--line)}
+a.li-link{display:block;text-decoration:none;color:inherit}
+.learn li:has(a.li-link:hover){border-color:var(--red)}
+.gear a{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff;text-decoration:none}
+.gear a:hover{background:rgba(255,255,255,.25)}
+.gear a::after{content:" ↗";opacity:.6}
+.hero-links{position:relative;z-index:1;display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.hero-links a{font-size:12px;font-weight:800;color:#ffd27a;text-decoration:none;border:1.5px solid rgba(255,210,122,.4);border-radius:999px;padding:1px 10px}
+.hero-links a:hover{background:rgba(255,210,122,.15)}
+
 /* しくみ */
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .flow div{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
@@ -202,7 +217,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
       <img src="assets/wheel.webp" alt="">
       <div><small>AI SHINJIN · STATUS</small><h1><span id="ainame">AI新人</span>のステータス</h1></div>
     </div>
-    <div class="live off" id="live"><i></i><span id="updated">読み込み中…</span></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="nlink" data-n="home" target="_blank" rel="noopener">Notionで全体を見る</a><div class="live off" id="live"><i></i><span id="updated">読み込み中…</span></div></div>
   </header>
   <div id="err" class="err" hidden></div>
 
@@ -218,6 +233,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
       </div>
       <div class="lv"><b><small>LV</small><span id="lv">–</span></b><span id="lv-next">次のレベルまで –</span></div>
       <div class="xp"><i id="lv-bar" style="width:0"></i></div>
+      <div class="hero-links"><a data-n="logs" target="_blank" rel="noopener">相談ログ ↗</a><a data-n="rules" target="_blank" rel="noopener">学習ノート ↗</a><a data-n="pack" target="_blank" rel="noopener">業務パック ↗</a></div>
       <div class="hero-stats">
         <div><small>自走率</small><b id="h-self">–<em>%</em></b></div>
         <div><small>覚えたこと</small><b id="h-rules">–<em>件</em></b></div>
@@ -228,7 +244,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
     </div>
 
     <div class="panel">
-      <div class="ph"><h2>考え方の能力値</h2><span class="en">STATUS</span></div>
+      <div class="ph"><h2>考え方の能力値</h2><span class="links"><a class="nlink" data-n="rules" target="_blank" rel="noopener">学習ノート</a></span></div>
       <p class="sub">上司の修正・議事録・市場から学ぶほど、数値が上がります</p>
       <div class="radar-wrap"><div class="radar" id="radar"></div><ul class="slist" id="stats"></ul></div>
       <p class="howto">率の能力値はこれまでの相談の実績、件数の能力値は覚えたことの数から計算しています。件数の能力値は3件ごとにLvが1つ上がり、30件で六角形の外側に届きます。</p>
@@ -236,20 +252,20 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
   </section>
 
   <section class="mt">
-    <div class="ph" style="padding:0 6px"><h2>業務スキル</h2><span class="en">JOB SKILLS</span></div>
+    <div class="ph" style="padding:0 6px"><h2>業務スキル</h2><span class="links"><a class="nlink" data-n="pack" target="_blank" rel="noopener">業務パック</a><a class="nlink" data-n="phase" target="_blank" rel="noopener">配属とフェーズ</a></span></div>
     <div class="grid3" id="skills"></div>
   </section>
 
   <section class="grid2 mt">
     <div class="panel">
-      <div class="ph"><h2>日別の対応</h2><button class="toggle" data-target="daily">表で見る</button></div>
+      <div class="ph"><h2>日別の対応</h2><span class="links"><a class="nlink" data-n="logs" target="_blank" rel="noopener">相談ログ</a><button class="toggle" data-target="daily">表で見る</button></span></div>
       <p class="sub">直近14日・AIだけで完結した数が増えるほど自走できている</p>
       <div class="legend" id="lg-daily"></div>
       <div class="chart" id="c-daily"></div>
       <div id="tb-daily" hidden></div>
     </div>
     <div class="panel">
-      <div class="ph"><h2>覚えたことの累計</h2><button class="toggle" data-target="growth">表で見る</button></div>
+      <div class="ph"><h2>覚えたことの累計</h2><span class="links"><a class="nlink" data-n="rules" target="_blank" rel="noopener">学習ノート</a><button class="toggle" data-target="growth">表で見る</button></span></div>
       <p class="sub">学習ノートに入った数の推移</p>
       <div class="legend" id="lg-growth"></div>
       <div class="chart" id="c-growth"></div>
@@ -259,11 +275,11 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 
   <section class="grid2 mt">
     <div class="panel">
-      <div class="ph"><h2>最近覚えたこと</h2><span class="en">LEARNED</span></div>
+      <div class="ph"><h2>最近覚えたこと</h2><span class="links"><a class="nlink" data-n="rules" target="_blank" rel="noopener">学習ノート</a></span></div>
       <ul class="learn" id="learn"></ul>
     </div>
     <div class="panel">
-      <div class="ph"><h2>いま使えるバズの型</h2><span class="en">TREND</span></div>
+      <div class="ph"><h2>いま使えるバズの型</h2><span class="links"><a class="nlink" data-n="buzz" target="_blank" rel="noopener">バズの型ナレッジ</a></span></div>
       <p class="sub">リール・Threadsで伸びている型を毎晩集め、週1回古い型をアーカイブへ</p>
       <div class="buzz-sum" id="buzz-sum"></div>
       <ul class="learn" id="buzz"></ul>
@@ -272,7 +288,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 
   <section class="panel mt">
     <img class="deco" src="assets/lighthouse.webp" alt="">
-    <div class="ph"><h2>昨夜の学習日報 <span class="en" style="margin-left:8px">NIGHTLY LOG</span></h2></div>
+    <div class="ph"><h2>昨夜の学習日報 <span class="en" style="margin-left:8px">NIGHTLY LOG</span></h2><span class="links" style="margin-right:96px"><a class="nlink" id="rep-link" data-n="daily" target="_blank" rel="noopener">学習日報</a></span></div>
     <p class="sub" id="rep-date">毎晩の自己学習の記録</p>
     <div class="report" id="report"></div>
   </section>
@@ -290,13 +306,16 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 
   <footer>
     <span>LINE Messaging API · Google Apps Script · Claude API · Notion · MCP：Notion / Google Calendar</span>
-    <span>APの名前・相談内容は公開していません</span>
+    <span>APの名前・相談内容は公開していません · Notionのリンクは権限のある人だけ開けます</span>
   </footer>
 </div>
 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbxiHnHvMsfnVaazweaQmOvBWcmaIYDhD03jaNCrZ2mEBh7LV9PyEsKazpbcovRvLWl3/exec?api=dashboard';
 const $ = id => document.getElementById(id);
+const NOTION = { home: '4345333d9f2f8140b07ef364b02fb226', logs: '4345333d9f2f81a8b14ac227cf07d928', rules: '4345333d9f2f8169a9e7c62229ae10b6', phase: '4345333d9f2f81939a17fedaebd3c3ab', daily: '4345333d9f2f818988fbce3c60c0414c', buzz: '4355333d9f2f810797e5fb73953c051e', mgmt: '4355333d9f2f812b8ae1ebf6abbd536a', pack: '4355333d9f2f818792d9d553470263be' };
+const nurl = id => 'https://www.notion.so/' + String(id || '').replace(/-/g, '');
+function setLinks() { document.querySelectorAll('[data-n]').forEach(a => { if (!a.dataset.fixed) a.href = nurl(NOTION[a.dataset.n]); }); }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const md = d => { const [, m, dd] = d.split('-'); return (+m) + '/' + (+dd); };
 
@@ -339,8 +358,11 @@ function renderHero(d) {
   $('h-consults').innerHTML = d.totals.consults + '<em>件</em>';
   const pk = d.pack || {};
   $('hero-cls').textContent = '業務パック：' + (pk.name || 'APマネジメント') + ' · 部下AI';
-  const know = ['梅原流マネジメントの基本'].concat((pk.knowledge || []).map(k => k.replace(/^AI新人ナレッジ：/, '').replace(/（.*?）$/, ''))).concat(['バズの型 ' + ((d.buzz && d.buzz.active) || 0)]);
-  $('gear').innerHTML = '<span class="k">装備中のナレッジ</span>' + know.map(k => `<span>${esc(k)}</span>`).join('');
+  if (pk.id) NOTION.pack = pk.id;
+  const clean = t => String(t).replace(/^AI新人ナレッジ：/, '').replace(/（.*?）$/, '');
+  const know = [{ t: '梅原流マネジメントの基本', id: NOTION.mgmt }].concat((pk.knowledge || []).map(k => typeof k === 'string' ? { t: clean(k), id: NOTION.pack } : { t: clean(k.title), id: k.id })).concat([{ t: 'バズの型 ' + ((d.buzz && d.buzz.active) || 0), id: NOTION.buzz }]);
+  $('gear').innerHTML = '<span class="k">装備中のナレッジ</span>' + know.map(k => `<a href="${nurl(k.id)}" target="_blank" rel="noopener">${esc(k.t)}</a>`).join('');
+  setLinks();
   if (pk.who) $('flow-who').textContent = pk.who.replace(/（.*?）/, '') + 'が相談';
   // 次に目指すこと：昇格に近い業務と、Lvアップに近い能力値から3つ
   const q = [];
@@ -500,20 +522,21 @@ function table(el, rows, cols) {
 function renderLists(d) {
   const kc = Object.fromEntries(KINDS.map(k => [k.key, k.color]));
   const rec = d.rules.recent.filter(r => r.rule && r.rule.length > 12);
-  $('learn').innerHTML = rec.length ? rec.slice(0, 6).map(r => `<li><div class="rule">${esc(r.rule)}</div>
+  $('learn').innerHTML = rec.length ? rec.slice(0, 6).map(r => `<li>${r.id ? `<a class="li-link" href="${nurl(r.id)}" target="_blank" rel="noopener">` : ''}<div class="rule">${esc(r.rule)}</div>
     <div class="meta"><span class="chip"><i style="background:var(${kc[r.kind] || '--series-1'})"></i>${esc(r.kind)}</span>
     <span class="chip">${esc(r.area)}</span><span>出どころ：${esc(r.source)}</span><span class="num">${md(r.day)}</span>
-    ${r.pending ? '<span class="chip pend">上司の承認待ち</span>' : ''}</div></li>`).join('') : '<li class="empty">まだありません</li>';
+    ${r.pending ? '<span class="chip pend">上司の承認待ち</span>' : ''}</div>${r.id ? '</a>' : ''}</li>`).join('') : '<li class="empty">まだありません</li>';
 
   const b = d.buzz || { active: 0, watch: 0, archived: 0, recent: [] };
   $('buzz-sum').innerHTML = `<span class="chip teal">現役 ${b.active}</span><span class="chip gold">要観察 ${b.watch}</span><span class="chip">アーカイブ ${b.archived}</span>`;
-  $('buzz').innerHTML = b.recent.length ? b.recent.map(x => `<li><div class="rule">${esc(x.name)}</div>
+  $('buzz').innerHTML = b.recent.length ? b.recent.map(x => `<li>${x.id ? `<a class="li-link" href="${nurl(x.id)}" target="_blank" rel="noopener">` : ''}<div class="rule">${esc(x.name)}</div>
     <div class="meta">${(x.media || []).map(m => `<span class="chip">${esc(m)}</span>`).join('')}${x.state === '要観察' ? '<span class="chip pend">要観察</span>' : ''}${x.day ? `<span>最終確認 <span class="num">${md(x.day)}</span></span>` : ''}</div>
-    ${x.flow ? `<div class="meta" style="color:var(--ink-2);font-size:12.5px">${esc(x.flow)}</div>` : ''}</li>`).join('')
+    ${x.flow ? `<div class="meta" style="color:var(--ink-2);font-size:12.5px">${esc(x.flow)}</div>` : ''}${x.id ? '</a>' : ''}</li>`).join('')
     : '<li class="empty">今夜から毎晩、AI新人がリサーチして型を貯めていきます。</li>';
 
   if (d.report) {
     $('rep-date').textContent = d.report.date + ' の学習日報';
+    if (d.report.id) { const rl = $('rep-link'); rl.dataset.fixed = '1'; rl.href = nurl(d.report.id); rl.textContent = 'この日報を開く'; }
     const blk = (h, v) => v ? `<h3>${h}</h3><p>${esc(v)}</p>` : '';
     $('report').innerHTML = (blk('上司の修正から', d.report.fromBoss) + blk('議事録から', d.report.fromMinutes) + blk('市場から', d.report.fromMarket)) || '<p class="empty">内容がありません</p>';
   } else {
@@ -553,6 +576,7 @@ async function load() {
     $('updated').textContent = '接続できません';
   }
 }
+setLinks();
 let rz;
 window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (LAST) render(LAST); }, 150); });
 load();
