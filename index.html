@@ -3,260 +3,270 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI新人 成長ダッシュボード</title>
-<meta name="description" content="報連相する部下AI「AI新人」が、上司の修正・議事録・市場から学んで育っていく様子をリアルタイムで公開しています。">
+<meta name="color-scheme" content="light">
+<title>AI新人 ステータス</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  color-scheme: light;
-  --bg: #f6f5f2;
-  --surface-1: #ffffff;
-  --line: #e6e3dd;
-  --grid: #eeece7;
-  --text-primary: #191919;
-  --text-secondary: #666666;
-  --text-tertiary: #8a8a8a;
-  --brand: #C8202B;
-  --brand-soft: #fbeaea;
-  --series-1: #257de0;
-  --series-2: #f47230;
-  --series-3: #00b894;
-  --series-4: #f2a600;
-  --chip: #f1efea;
+/* OURS デザインシステム v2.0 のトークンに合わせる */
+:root{
+  --bg:#FFF9F7;--card:#FFFFFF;--ink:#3A2A28;--ink-2:#7A6663;--ink-3:#A08E8B;--line:#F3E4E1;--line-2:#EBD5D1;
+  --red:#E60012;--red-hot:#FF4B3A;--red-deep:#B8000E;--red-wash:#FFEEEC;--red-glow:rgba(230,0,18,.16);
+  --gold:#F5A70A;--gold-wash:#FFF4DC;--gold-deep:#8A6200;
+  --teal:#00B8A9;--teal-wash:#E2F8F5;--teal-deep:#00695F;
+  --violet:#7C5CFF;--violet-wash:#EFEBFF;
+  --round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN",sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  --shadow:0 14px 36px rgba(230,0,18,.06);
+  /* チャートの系列色（validate_palette.js で検証済み：light / #FFFFFF） */
+  --series-1:#009A8E;--series-2:#D08700;--series-3:#E60012;--series-4:#7C5CFF;
+  --surface-1:#FFFFFF;--text-primary:var(--ink);--text-secondary:var(--ink-2);--text-tertiary:var(--ink-3);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #111111;
-    --surface-1: #191919;
-    --line: #2c2c2c;
-    --grid: #262626;
-    --text-primary: #efefef;
-    --text-secondary: #9c9c9c;
-    --text-tertiary: #7a7a7a;
-    --brand: #e5484f;
-    --brand-soft: #2a1617;
-    --series-1: #338ced;
-    --series-2: #e76624;
-    --series-3: #00a888;
-    --series-4: #d28e05;
-    --chip: #232323;
-  }
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0; background: var(--bg); color: var(--text-primary);
-  font-family: "Noto Sans JP", system-ui, sans-serif; line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-.num { font-family: "Space Grotesk", "Noto Sans JP", sans-serif; font-feature-settings: "tnum"; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 56px; }
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:500 15px/1.75 var(--round);
+  background:radial-gradient(900px 500px at 85% -10%,rgba(230,0,18,.07),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(245,167,10,.07),transparent 60%),var(--bg) url(assets/wave_tile.webp) repeat;background-size:auto,auto,420px}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit}
+.app{max-width:1240px;margin:0 auto;padding:22px}
 
-/* header */
-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
-.eyebrow { font-size: 12px; letter-spacing: .14em; color: var(--brand); font-weight: 700; margin: 0 0 6px; }
-h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.2; margin: 0; font-weight: 900; letter-spacing: .01em; }
-h1 .name { color: var(--brand); }
-.lead { margin: 10px 0 0; color: var(--text-secondary); font-size: 14px; max-width: 640px; }
-.live { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary);
-  background: var(--surface-1); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
-.live i { width: 8px; height: 8px; border-radius: 50%; background: var(--series-3); box-shadow: 0 0 0 0 rgba(0,184,148,.5); animation: pulse 2s infinite; }
-.live.off i { background: var(--text-tertiary); animation: none; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0,184,148,.45) } 70% { box-shadow: 0 0 0 8px rgba(0,184,148,0) } 100% { box-shadow: 0 0 0 0 rgba(0,184,148,0) } }
+/* ヘッダー */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:44px;height:44px}
+.brand h1{margin:0;font-size:24px;font-weight:900;line-height:1.2}
+.brand small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--ink-3)}
+.live{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--ink-2);box-shadow:var(--shadow)}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--teal-wash)}
+.live.off i{background:var(--ink-3);box-shadow:none}
+.err{background:var(--red-wash);color:var(--red-deep);border-radius:14px;padding:10px 16px;margin-bottom:16px;font-weight:700}
 
-/* cards */
-.grid { display: grid; gap: 16px; }
-.tiles { grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; }
-.two { grid-template-columns: 1.35fr 1fr; margin-bottom: 16px; }
-.card { background: var(--surface-1); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
-.card h2 { font-size: 15px; margin: 0 0 4px; font-weight: 700; }
-.card .sub { font-size: 12px; color: var(--text-secondary); margin: 0 0 14px; }
-.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, 1fr); } .two { grid-template-columns: 1fr; } }
+/* パネル */
+.panel{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px 24px;box-shadow:var(--shadow);position:relative}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ph h2{margin:0;font-size:18px;font-weight:900}
+.ph .en{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--ink-3);white-space:nowrap}
+.sub{margin:-6px 0 12px;font-size:13px;color:var(--ink-2)}
+.grid-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mt{margin-top:20px}
 
-/* stat tiles */
-.tile .label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
-.tile .value { font-size: 40px; font-weight: 700; line-height: 1.1; margin-top: 6px; }
-.tile .value small { font-size: 16px; margin-left: 2px; color: var(--text-secondary); font-weight: 500; }
-.tile .note { font-size: 11px; color: var(--text-tertiary); margin-top: 6px; }
-.tile.hero { border-color: var(--brand); box-shadow: inset 0 3px 0 var(--brand); }
-.tile.hero .value { color: var(--brand); }
+/* XPバー（OURS） */
+.xp{height:14px;border-radius:999px;background:var(--red-wash);border:2px solid var(--line-2);overflow:hidden;position:relative}
+.xp i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--red-hot));box-shadow:inset 0 -3px 0 rgba(0,0,0,.14);overflow:hidden;transition:width .8s ease}
+.xp i::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 2.8s infinite}
+.xp.gold{background:var(--gold-wash)}.xp.gold i{background:linear-gradient(90deg,var(--gold),#ffc64a)}
+.xp.teal{background:var(--teal-wash)}.xp.teal i{background:linear-gradient(90deg,var(--teal),#2fd6c8)}
+.xp.violet{background:var(--violet-wash)}.xp.violet i{background:linear-gradient(90deg,#5b3cc4,var(--violet))}
+@keyframes shine{0%{left:-40%}60%,100%{left:110%}}
 
-/* phases */
-.phase-row { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--grid); }
-.phase-row:first-of-type { border-top: 0; }
-.phase-area { font-weight: 700; font-size: 14px; }
-.ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.step { height: 30px; border-radius: 6px; background: var(--chip); display: flex; align-items: center; justify-content: center;
-  font-size: 11px; color: var(--text-tertiary); font-weight: 500; }
-.step.done { background: var(--brand-soft); color: var(--brand); }
-.step.now { background: var(--brand); color: #fff; font-weight: 700; }
-.streak { display: flex; gap: 4px; justify-content: flex-end; }
-.streak b { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--brand); }
-.streak b.on { background: var(--brand); }
-.phase-legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 4px 0 0 162px; margin-right: 76px; font-size: 10.5px; color: var(--text-tertiary); text-align: center; }
-@media (max-width: 560px) { .phase-row { grid-template-columns: 1fr; gap: 6px; } .streak { justify-content: flex-start; } .phase-legend { margin: 4px 0 0; } }
+/* キャラクターカード */
+.hero{display:flex;flex-direction:column;border-radius:26px;padding:24px 26px;color:#fff;background:linear-gradient(150deg,#4a2f2b,#2a1b19);position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(42,27,25,.25)}
+.hero::after{content:"";position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;background:url(assets/wheel.webp) center/contain no-repeat;filter:brightness(0) invert(1);opacity:.08;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-top{display:flex;gap:16px;align-items:center;position:relative;z-index:1}
+.hero-top img{width:76px;height:76px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.hero .cls{font-family:var(--mono);font-size:10px;letter-spacing:.22em;opacity:.7}
+.hero h2{margin:0;font-size:28px;font-weight:900;line-height:1.2}
+.hero .title{display:inline-block;margin-top:4px;background:rgba(245,167,10,.18);color:#ffd27a;border-radius:999px;padding:1px 12px;font-size:12.5px;font-weight:800}
+.lv{position:relative;z-index:1;margin-top:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.lv b{font-family:var(--mono);font-size:54px;font-weight:600;line-height:.9;letter-spacing:-.02em}
+.lv b small{font-size:16px;opacity:.75;margin-right:6px;letter-spacing:.1em}
+.lv>span{font-size:12.5px;opacity:.85;text-align:right}
+.hero .xp{position:relative;z-index:1;margin-top:10px;height:12px;border:0;background:rgba(255,255,255,.14)}
+.hero .xp i{background:linear-gradient(90deg,var(--gold),#ffc64a)}
+.hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.hero-stats div{background:rgba(255,255,255,.08);border-radius:16px;padding:10px 12px}
+.hero-stats small{display:block;font-size:11.5px;opacity:.75}
+.hero-stats b{font-family:var(--mono);font-size:24px;font-weight:600}
+.hero-stats b em{font-style:normal;font-family:var(--round);font-size:12px;opacity:.75;margin-left:3px}
+.gear{position:relative;z-index:1;margin-top:auto;padding-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gear .k{font-size:11.5px;opacity:.75;margin-right:2px}
+.gear span{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 
-/* charts */
-.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-.chart { position: relative; }
-.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-.axis text { fill: var(--text-tertiary); font-size: 11px; font-family: "Space Grotesk", "Noto Sans JP", sans-serif; }
-.gridline { stroke: var(--grid); stroke-width: 1; }
-.baseline { stroke: var(--line); stroke-width: 1; }
-.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--line); border-radius: 8px;
-  padding: 8px 10px; font-size: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.12); min-width: 140px; opacity: 0; transition: opacity .12s; z-index: 2; }
-.tip.show { opacity: 1; }
-.tip .t { font-weight: 700; margin-bottom: 4px; }
-.tip .r { display: flex; justify-content: space-between; gap: 12px; color: var(--text-secondary); }
-.tip .r i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 6px; }
-.tip .r b { color: var(--text-primary); font-weight: 700; }
-.toggle { font: inherit; font-size: 11px; color: var(--text-secondary); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
-.toggle:hover { color: var(--text-primary); }
-table.data { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
-table.data th, table.data td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: right; }
-table.data th:first-child, table.data td:first-child { text-align: left; }
-table.data th { color: var(--text-secondary); font-weight: 500; }
-[hidden] { display: none !important; }
+/* 能力値 */
+.stats{display:flex;flex-direction:column;gap:12px}
+.stat{display:grid;grid-template-columns:7.2em minmax(0,1fr) 9.5em;gap:12px;align-items:center}
+.stat .nm{font-weight:900;font-size:14px;line-height:1.3}
+.stat .nm small{display:block;font-weight:700;font-size:11px;color:var(--ink-3)}
+.stat .vv{text-align:right;font-size:12px;color:var(--ink-2);line-height:1.35}
+.stat .vv b{font-family:var(--mono);font-size:17px;color:var(--ink);font-weight:600}
+.stat .vv small{display:block;color:var(--ink-3)}
+.howto{margin-top:12px;font-size:11.5px;color:var(--ink-3);line-height:1.6}
 
-/* learnings */
-.learn { list-style: none; margin: 0; padding: 0; }
-.learn li { padding: 11px 0; border-top: 1px solid var(--grid); }
-.learn li:first-child { border-top: 0; padding-top: 2px; }
-.learn .rule { font-size: 13.5px; font-weight: 500; }
-.learn .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; font-size: 11px; color: var(--text-tertiary); align-items: center; }
-.chip { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 999px; background: var(--chip); color: var(--text-secondary); font-weight: 500; }
-.chip i { width: 7px; height: 7px; border-radius: 2px; }
-.chip.pend { background: var(--brand-soft); color: var(--brand); }
+/* 業務スキル */
+.skill{display:flex;flex-direction:column;gap:10px}
+.skill-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.skill-h h3{margin:0;font-size:17px;font-weight:900}
+.skill-h p{margin:0;font-size:12.5px;color:var(--ink-2)}
+.rank{display:grid;place-items:center;width:58px;height:66px;flex:none}
+.rank img{width:52px}
+.rank .ph-badge{width:52px;height:60px;border-radius:14px;border:2px dashed var(--line-2);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.pr{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin:2px 0}
+.pr::before{content:"";position:absolute;left:12.5%;right:12.5%;top:15px;border-top:3px dotted var(--line-2)}
+.pr div{text-align:center;font-size:11px;font-weight:800;color:var(--ink-3);position:relative;line-height:1.35}
+.pr div i{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 4px;border-radius:50%;background:#fff;border:3px solid var(--line-2);font-style:normal;font-family:var(--mono);font-size:11.5px}
+.pr div.done{color:var(--teal-deep)}
+.pr div.done i{border-color:var(--teal);background:var(--teal);color:#fff}
+.pr div.on{color:var(--red)}
+.pr div.on i{border-color:var(--red);background:var(--red);color:#fff;box-shadow:0 8px 18px var(--red-glow)}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink-2)}
+.row b{color:var(--ink);font-family:var(--mono)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--bg);color:var(--ink-2);border:2px solid var(--line)}
+.chip i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.chip.red{background:var(--red-wash);color:var(--red);border-color:transparent}
+.chip.gold{background:var(--gold-wash);color:var(--gold-deep);border-color:transparent}
+.chip.teal{background:var(--teal-wash);color:var(--teal-deep);border-color:transparent}
 
-/* report */
-.report h3 { font-size: 12px; color: var(--text-secondary); margin: 14px 0 4px; font-weight: 700; }
-.report h3:first-of-type { margin-top: 0; }
-.report p { margin: 0; font-size: 13.5px; white-space: pre-wrap; }
-.empty { color: var(--text-tertiary); font-size: 13px; }
+/* チャート */
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.axis text{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.axis .gridline{stroke:var(--line);stroke-width:1}
+.axis .baseline{stroke:var(--line-2);stroke-width:2}
+.tip{position:absolute;pointer-events:none;background:#fff;border:2px solid var(--line-2);border-radius:14px;padding:8px 12px;font-size:12px;box-shadow:var(--shadow);opacity:0;transition:opacity .12s;min-width:150px;z-index:3}
+.tip.show{opacity:1}
+.tip .t{font-weight:900;margin-bottom:4px}
+.tip .r{display:flex;justify-content:space-between;gap:14px;color:var(--ink-2)}
+.tip .r i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.toggle{background:#fff;border:2px solid var(--line-2);border-radius:999px;padding:2px 12px;font-size:12px;font-weight:800;color:var(--ink-2);cursor:pointer}
+.toggle:hover{border-color:var(--red);color:var(--red)}
+table.data{width:100%;border-collapse:collapse;font-size:13px}
+table.data th{font-size:11.5px;color:var(--ink-3);text-align:right;padding:6px 8px;border-bottom:2px solid var(--line)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
 
-/* how it works */
-.how { margin-top: 16px; }
-.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px; }
-.flow div { background: var(--chip); border-radius: 10px; padding: 12px; font-size: 12.5px; }
-.flow b { display: block; font-size: 13px; margin-bottom: 2px; }
-.flow .k { color: var(--brand); font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .08em; }
-@media (max-width: 860px) { .flow { grid-template-columns: 1fr 1fr; } }
-footer { margin-top: 24px; font-size: 11.5px; color: var(--text-tertiary); display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
-.err { background: var(--brand-soft); color: var(--brand); border-radius: 10px; padding: 12px 14px; font-size: 13px; margin-bottom: 16px; }
+/* リスト */
+.learn{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.learn li{border:2px solid var(--line);border-radius:18px;padding:10px 14px;background:#fff}
+.learn .rule{font-weight:800;font-size:14px;line-height:1.55}
+.learn .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--ink-3);margin-top:6px}
+.learn .meta .chip{font-size:11px;padding:0 8px}
+.chip.pend{background:var(--gold-wash);color:var(--gold-deep);border-color:transparent}
+.empty{color:var(--ink-3);font-size:13px}
+.buzz-sum{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.report h3{margin:14px 0 4px;font-size:13.5px;font-weight:900;color:var(--red)}
+.report h3:first-child{margin-top:0}
+.report p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink)}
+.deco{position:absolute;right:18px;top:-36px;width:92px;pointer-events:none}
+
+/* しくみ */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.flow div{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.flow b{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink);margin-bottom:4px}
+.flow b i{font-style:normal;width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11.5px;background:var(--red);color:#fff}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);margin:26px 0 8px}
+
+@media(max-width:1000px){.grid-hero,.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.app{padding:14px}.stat{grid-template-columns:6.4em minmax(0,1fr) 3.6em;gap:10px}.stat .vv small{display:none}.hero-stats{grid-template-columns:1fr 1fr 1fr}.lv b{font-size:44px}.flow{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <p class="eyebrow">AI SHINJIN · GROWTH DASHBOARD</p>
-      <h1><span class="name" id="ainame">AI新人</span>の成長ダッシュボード</h1>
-      <p class="lead">上司の修正・議事録・市場から学び、業務ごとに「任せられる範囲」が広がっていく、報連相する部下AIの記録です。活用例：APマネジメント（DM相談・アカウント運用相談・数字報告）</p>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <img src="assets/wheel.webp" alt="">
+      <div><small>AI SHINJIN · STATUS</small><h1><span id="ainame">AI新人</span>のステータス</h1></div>
     </div>
     <div class="live off" id="live"><i></i><span id="updated">読み込み中…</span></div>
   </header>
-
   <div id="err" class="err" hidden></div>
 
-  <section class="grid tiles" aria-label="主要な数字">
-    <div class="card tile hero">
-      <div class="label">自走率</div>
-      <div class="value num" id="t-self">–<small>%</small></div>
-      <div class="note">AIだけで完結＋上司がそのまま承認した割合</div>
-    </div>
-    <div class="card tile">
-      <div class="label">覚えたこと</div>
-      <div class="value num" id="t-rules">–<small>件</small></div>
-      <div class="note" id="t-rules-note">学習ノート（NG・勝ちパターン・ルール）</div>
-    </div>
-    <div class="card tile">
-      <div class="label">受けた相談</div>
-      <div class="value num" id="t-consults">–<small>件</small></div>
-      <div class="note" id="t-consults-note">累計</div>
-    </div>
-    <div class="card tile">
-      <div class="label">上司の修正率</div>
-      <div class="value num" id="t-fix">–<small>%</small></div>
-      <div class="note">下がるほど、一人前に近づく</div>
-    </div>
-  </section>
-
-  <section class="card" style="margin-bottom:16px" aria-label="配属とフェーズ">
-    <div class="card-head">
-      <div>
-        <h2>配属とフェーズ</h2>
-        <p class="sub">「修正不要」が3回続くと、次のフェーズに昇格します（●＝連続回数）</p>
-      </div>
-    </div>
-    <div id="phases"></div>
-    <div class="phase-legend"><span>P1 毎回確認</span><span>P2 迷ったら確認</span><span>P3 たまに確認</span><span>P4 任せる</span></div>
-  </section>
-
-  <section class="grid two">
-    <div class="card">
-      <div class="card-head">
+  <section class="grid-hero">
+    <div class="hero">
+      <div class="hero-top">
+        <img src="assets/compass.webp" alt="">
         <div>
-          <h2>日別の相談と、その対応</h2>
-          <p class="sub">直近14日。上司の手を借りずに済んだ相談（青・橙）が増えるほど、上司の時間が空く</p>
+          <div class="cls">AP MANAGEMENT · 部下AI</div>
+          <h2 id="hero-name">AI新人</h2>
+          <span class="title" id="hero-title">見習いクルー</span>
         </div>
-        <button class="toggle" data-target="daily">表で見る</button>
       </div>
+      <div class="lv"><b><small>LV</small><span id="lv">–</span></b><span id="lv-next">次のレベルまで –</span></div>
+      <div class="xp"><i id="lv-bar" style="width:0"></i></div>
+      <div class="hero-stats">
+        <div><small>自走率</small><b id="h-self">–<em>%</em></b></div>
+        <div><small>覚えたこと</small><b id="h-rules">–<em>件</em></b></div>
+        <div><small>受けた相談</small><b id="h-consults">–<em>件</em></b></div>
+      </div>
+      <div class="gear"><span class="k">装備中のナレッジ</span><span>梅原流マネジメントの基本</span><span>DM虎の巻</span><span id="gear-buzz">バズの型 0</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><h2>考え方の能力値</h2><span class="en">STATUS</span></div>
+      <p class="sub">上司の修正・議事録・市場から学ぶほど、数値が上がります</p>
+      <div class="stats" id="stats"></div>
+      <p class="howto">率の能力値はこれまでの相談の実績、件数の能力値は覚えたことの数から計算しています。件数の能力値は3件ごとにLvが1つ上がり、30件でバーが満タンになります。</p>
+    </div>
+  </section>
+
+  <section class="mt">
+    <div class="ph" style="padding:0 6px"><h2>業務スキル</h2><span class="en">JOB SKILLS</span></div>
+    <div class="grid3" id="skills"></div>
+  </section>
+
+  <section class="grid2 mt">
+    <div class="panel">
+      <div class="ph"><h2>日別の対応</h2><button class="toggle" data-target="daily">表で見る</button></div>
+      <p class="sub">直近14日・AIだけで完結した数が増えるほど自走できている</p>
       <div class="legend" id="lg-daily"></div>
       <div class="chart" id="c-daily"></div>
       <div id="tb-daily" hidden></div>
     </div>
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <h2>学習ノートの増え方</h2>
-          <p class="sub">直近14日の累計</p>
-        </div>
-        <button class="toggle" data-target="growth">表で見る</button>
-      </div>
+    <div class="panel">
+      <div class="ph"><h2>覚えたことの累計</h2><button class="toggle" data-target="growth">表で見る</button></div>
+      <p class="sub">学習ノートに入った数の推移</p>
       <div class="legend" id="lg-growth"></div>
       <div class="chart" id="c-growth"></div>
       <div id="tb-growth" hidden></div>
     </div>
   </section>
 
-  <section class="grid two">
-    <div class="card">
-      <h2>最近覚えたこと</h2>
-      <p class="sub">人の名前は伏せて表示しています</p>
+  <section class="grid2 mt">
+    <div class="panel">
+      <div class="ph"><h2>最近覚えたこと</h2><span class="en">LEARNED</span></div>
       <ul class="learn" id="learn"></ul>
     </div>
-    <div class="card report">
-      <h2>昨夜の学習日報</h2>
-      <p class="sub" id="rep-date">毎晩の自己学習の記録</p>
-      <div id="report"></div>
+    <div class="panel">
+      <div class="ph"><h2>いま使えるバズの型</h2><span class="en">TREND</span></div>
+      <p class="sub">リール・Threadsで伸びている型を毎晩集め、週1回古い型をアーカイブへ</p>
+      <div class="buzz-sum" id="buzz-sum"></div>
+      <ul class="learn" id="buzz"></ul>
     </div>
   </section>
 
-  <section class="card how" aria-label="しくみ">
-    <h2>しくみ</h2>
-    <p class="sub">どんな業務にも転用できる「採用→配属→任せる→育つ」の流れ</p>
+  <section class="panel mt">
+    <img class="deco" src="assets/lighthouse.webp" alt="">
+    <div class="ph"><h2>昨夜の学習日報 <span class="en" style="margin-left:8px">NIGHTLY LOG</span></h2></div>
+    <p class="sub" id="rep-date">毎晩の自己学習の記録</p>
+    <div class="report" id="report"></div>
+  </section>
+
+  <section class="panel mt">
+    <div class="ph"><h2>しくみ</h2><span class="en">HOW IT WORKS</span></div>
     <div class="flow">
-      <div><span class="k">01 RECEIVE</span><b>LINEで相談を受ける</b>文章・スクショを読み、1つの相談にまとめる</div>
-      <div><span class="k">02 HORENSO</span><b>報連相する</b>迷ったら上司へ確認依頼。任せられる分はすぐ返す</div>
-      <div><span class="k">03 LEARN</span><b>修正から学ぶ</b>修正・お手本・却下が、NG／勝ちパターン／ルールになる</div>
-      <div><span class="k">04 NIGHT</span><b>夜に自己学習</b>Googleカレンダーで会議を確認し、Notionの議事録と相談ログから学んで日報にする</div>
+      <div><b><i>1</i>APが相談</b>LINEで数字報告・DMのスクショ・アカウント運用の相談を送る</div>
+      <div><b><i>2</i>AI新人が考える</b>学習ノート・虎の巻・マネジメントの基本・バズの型を読んで返す</div>
+      <div><b><i>3</i>上司が確認</b>フェーズに応じて上司が承認・修正。修正はそのまま学びになる</div>
+      <div><b><i>4</i>夜に自己学習</b>相談ログ・1on1や研修の議事録・市場の最新情報から学ぶ</div>
+      <div><b><i>5</i>育ってフェーズUP</b>修正なしが3回続くと、その業務を任せられる範囲が広がる</div>
     </div>
   </section>
 
   <footer>
-    <span>LINE Messaging API · Google Apps Script · Claude API · Notion（データベース）· MCP：Notion / Google Calendar</span>
+    <span>LINE Messaging API · Google Apps Script · Claude API · Notion · MCP：Notion / Google Calendar</span>
     <span>APの名前・相談内容は公開していません</span>
   </footer>
 </div>
 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbxiHnHvMsfnVaazweaQmOvBWcmaIYDhD03jaNCrZ2mEBh7LV9PyEsKazpbcovRvLWl3/exec?api=dashboard';
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const md = d => { const [, m, dd] = d.split('-'); return (+m) + '/' + (+dd); };
@@ -268,16 +278,78 @@ const STATUS = [
   { key: '上司確認待ち', label: '確認待ち', color: '--series-4' }
 ];
 const KINDS = [
-  { key: 'NG', label: 'NG', color: '--series-1' },
+  { key: 'NG', label: 'NG', color: '--series-3' },
   { key: '勝ちパターン', label: '勝ちパターン', color: '--series-2' },
-  { key: 'ルール', label: 'ルール', color: '--series-3' }
+  { key: 'ルール', label: 'ルール', color: '--series-1' }
 ];
+const PHASE = [
+  null,
+  { t: '見習い', d: '毎回、上司が確認' },
+  { t: '半人前', d: '自信がない時だけ確認' },
+  { t: '一人前', d: 'ほぼ任せられる' },
+  { t: '任せて安心', d: '報告だけでOK' }
+];
+const TITLES = [[1, '見習いクルー'], [3, '甲板員'], [6, '航海士'], [10, '一等航海士'], [15, '副船長']];
 
-function legend(el, items) {
-  el.innerHTML = items.map(s => `<span><i style="background:var(${s.color})"></i>${esc(s.label)}</span>`).join('');
+/* ---------- レベル計算（ルールは画面にも書いている） ---------- */
+function calcLevel(d) {
+  const exp = d.rules.total * 10 + (d.totals.decided || 0) * 3 + d.phases.reduce((a, p) => a + (p.phase - 1) * 30, 0);
+  return { exp, lv: Math.floor(exp / 100) + 1, into: exp % 100 };
 }
-function niceMax(v) { if (v <= 4) return 4; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
+const cntLv = n => ({ lv: Math.min(Math.floor(n / 3) + 1, 11), pct: Math.min(n, 30) / 30 * 100, left: 3 - (n % 3), max: n >= 30 });
 
+function renderHero(d) {
+  const L = calcLevel(d);
+  $('lv').textContent = L.lv;
+  $('lv-bar').style.width = L.into + '%';
+  $('lv-next').innerHTML = `EXP <span class="num">${L.exp}</span> · 次のLvまで <span class="num">${100 - L.into}</span>`;
+  $('hero-title').textContent = TITLES.filter(t => L.lv >= t[0]).pop()[1];
+  $('hero-name').textContent = d.name || 'AI新人';
+  $('h-self').innerHTML = (d.totals.selfRate == null ? '–' : d.totals.selfRate) + '<em>%</em>';
+  $('h-rules').innerHTML = d.rules.total + '<em>件</em>';
+  $('h-consults').innerHTML = d.totals.consults + '<em>件</em>';
+  $('gear-buzz').textContent = 'バズの型 ' + ((d.buzz && d.buzz.active) || 0);
+}
+
+function renderStats(d) {
+  const t = d.totals, c = d.rules.count, s = d.rules.fromSource || {};
+  const field = (s['上司の修正'] || 0) + (s['議事録'] || 0);
+  const trend = ((d.buzz && d.buzz.active) || 0) + (d.rules.market || 0);
+  const pct = (name, sub, v, cls) => ({ name, sub, cls, bar: v == null ? 0 : v, val: `<b>${v == null ? '–' : v}</b>%`, note: '' });
+  const cnt = (name, sub, n, cls, unit) => { const x = cntLv(n); return { name, sub, cls, bar: x.pct, val: `Lv.<b>${x.lv}</b>`, note: x.max ? `${n}${unit}・最大` : `${n}${unit}・次まであと${x.left}` }; };
+  const rows = [
+    pct('自走力', '上司なしで完結', t.selfRate, 'teal'),
+    pct('正確さ', '修正なしの割合', t.fixRate == null ? null : 100 - t.fixRate, 'teal'),
+    cnt('判断の型', '勝ちパターン', c['勝ちパターン'] || 0, 'gold', '件'),
+    cnt('守り', 'NGを避ける', c.NG || 0, 'red', '件'),
+    cnt('現場理解', '上司の修正・議事録', field, 'violet', '件'),
+    cnt('トレンド感度', 'バズの型・市場', trend, 'gold', '件')
+  ];
+  $('stats').innerHTML = rows.map(r => `<div class="stat"><div class="nm">${r.name}<small>${r.sub}</small></div>
+    <div class="xp ${r.cls}" role="img" aria-label="${r.name} ${r.bar.toFixed(0)}%"><i style="width:${Math.max(r.bar, 2)}%"></i></div>
+    <div class="vv">${r.val}${r.note ? `<small>${r.note}</small>` : ''}</div></div>`).join('');
+}
+
+function renderSkills(d) {
+  const byType = d.totals.byType || {}, byArea = d.rules.byArea || {};
+  const desc = { '数字報告': '動画投稿・DM獲得数の報告を受けて次の一手', 'DM相談': 'DMの流れを読んで返信案と添削', 'アカウント運用相談': '投稿の伸びの原因と次の投稿' };
+  $('skills').innerHTML = d.phases.map(p => {
+    const medal = p.phase >= 4 ? '<img src="assets/medal_gold.webp" alt="金メダル">' : p.phase >= 3 ? '<img src="assets/medal_silver.webp" alt="銀メダル">' : `<div class="ph-badge">P${p.phase}</div>`;
+    return `<div class="panel skill">
+      <div class="skill-h"><div><h3>${esc(p.area)}</h3><p>${esc(desc[p.area] || '')}</p></div><div class="rank">${medal}</div></div>
+      <div class="chips"><span class="chip red">フェーズ${p.phase}・${PHASE[p.phase].t}</span><span class="chip">${PHASE[p.phase].d}</span></div>
+      <div class="pr">${[1, 2, 3, 4].map(n => `<div class="${n < p.phase ? 'done' : n === p.phase ? 'on' : ''}"><i>P${n}</i>${PHASE[n].t}</div>`).join('')}</div>
+      <div class="row"><span>${p.phase < 4 ? '昇格まで：修正なしの連続' : '最高フェーズに到達'}</span><b>${p.phase < 4 ? p.streak + ' / 3' : 'MAX'}</b></div>
+      <div class="xp gold"><i style="width:${p.phase < 4 ? Math.max(p.streak / 3 * 100, 2) : 100}%"></i></div>
+      <div class="row"><span>覚えたルール</span><b>${byArea[p.area] || 0}件</b></div>
+      <div class="row"><span>受けた相談</span><b>${byType[p.area] || 0}件</b></div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- チャート ---------- */
+function legend(el, items) { el.innerHTML = items.map(s => `<span><i style="background:var(${s.color})"></i>${esc(s.label)}</span>`).join(''); }
+function niceMax(v) { if (v <= 4) return 4; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
 function axes(W, H, m, max, days) {
   let g = '<g class="axis">';
   const ticks = max % 4 === 0 && max / 4 >= 1 ? 4 : 5;
@@ -291,7 +363,6 @@ function axes(W, H, m, max, days) {
   days.forEach((d, i) => { if ((days.length - 1 - i) % every === 0) g += `<text x="${m.l + step * (i + .5)}" y="${H - m.b + 16}" text-anchor="middle">${md(d)}</text>`; });
   return g + '</g>';
 }
-
 function tipHtml(title, rows) {
   return `<div class="t">${esc(title)}</div>` + rows.map(r => `<div class="r"><span><i style="background:var(${r.color})"></i>${esc(r.label)}</span><b class="num">${r.v}</b></div>`).join('');
 }
@@ -299,9 +370,8 @@ function placeTip(tip, box, x, y) {
   tip.style.left = Math.min(Math.max(0, x + 12), box.clientWidth - tip.offsetWidth) + 'px';
   tip.style.top = Math.max(0, y - tip.offsetHeight - 10) + 'px';
 }
-
 function stacked(el, rows) {
-  const W = Math.max(300, el.clientWidth || 640), H = 250, m = { t: 10, r: 8, b: 28, l: 34 };
+  const W = Math.max(300, el.clientWidth || 640), H = 250, m = { t: 14, r: 8, b: 28, l: 34 };
   const totals = rows.map(r => STATUS.reduce((a, s) => a + r[s.key], 0));
   const max = niceMax(Math.max(1, ...totals));
   const step = (W - m.l - m.r) / rows.length, bw = Math.min(26, step * .62);
@@ -309,18 +379,14 @@ function stacked(el, rows) {
   let bars = '', hits = '';
   rows.forEach((r, i) => {
     const x = m.l + step * i + (step - bw) / 2;
-    let y = H - m.b, segs = STATUS.filter(s => r[s.key] > 0);
+    let y = H - m.b; const segs = STATUS.filter(s => r[s.key] > 0);
     segs.forEach((s, j) => {
-      const h = sy(r[s.key]), top = j === segs.length - 1;
-      const gap = j > 0 ? 2 : 0; // 2px surface gap between stacked segments
-      const hh = Math.max(0, h - gap);
+      const h = sy(r[s.key]), top = j === segs.length - 1, gap = j > 0 ? 2 : 0, hh = Math.max(0, h - gap);
       y -= h;
       if (top) {
         const rr = Math.min(4, hh / 2, bw / 2);
         bars += `<path fill="var(${s.color})" d="M${x},${y + hh + gap} V${y + rr} Q${x},${y} ${x + rr},${y} H${x + bw - rr} Q${x + bw},${y} ${x + bw},${y + rr} V${y + hh + gap}Z" transform="translate(0,${-gap})"/>`;
-      } else {
-        bars += `<rect fill="var(${s.color})" x="${x}" y="${y}" width="${bw}" height="${hh}"/>`;
-      }
+      } else bars += `<rect fill="var(${s.color})" x="${x}" y="${y}" width="${bw}" height="${hh}"/>`;
     });
     if (totals[i]) bars += `<text class="num" x="${x + bw / 2}" y="${H - m.b - sy(totals[i]) - 6}" text-anchor="middle" font-size="11" fill="var(--text-secondary)">${totals[i]}</text>`;
     hits += `<rect data-i="${i}" x="${m.l + step * i}" y="${m.t}" width="${step}" height="${H - m.t - m.b}" fill="transparent"/>`;
@@ -337,25 +403,23 @@ function stacked(el, rows) {
     h.addEventListener('mouseleave', () => tip.classList.remove('show'));
   });
 }
-
 function lines(el, rows) {
-  const W = Math.max(300, el.clientWidth || 480), H = 250, m = { t: 10, r: 64, b: 28, l: 30 };
+  const W = Math.max(300, el.clientWidth || 480), H = 250, m = { t: 14, r: 92, b: 28, l: 30 };
   const max = niceMax(Math.max(1, ...rows.flatMap(r => KINDS.map(k => r[k.key]))));
   const step = (W - m.l - m.r) / rows.length;
   const X = i => m.l + step * (i + .5), Y = v => H - m.b - (H - m.t - m.b) * v / max;
-  let paths = '', ends = [];
+  let paths = ''; const ends = [];
   KINDS.forEach(k => {
     const d = rows.map((r, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(r[k.key]).toFixed(1)).join(' ');
     paths += `<path d="${d}" fill="none" stroke="var(${k.color})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
     const last = rows[rows.length - 1][k.key];
     ends.push({ k, y: Y(last), v: last });
   });
-  // end labels, de-collided
   ends.sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
   const xl = X(rows.length - 1);
   const labels = ends.map(e => `<circle cx="${xl}" cy="${Y(e.v)}" r="4" fill="var(${e.k.color})" stroke="var(--surface-1)" stroke-width="2"/><text x="${xl + 10}" y="${e.y + 4}" font-size="11" fill="var(--text-secondary)">${esc(e.k.label)} <tspan class="num" font-weight="700" fill="var(--text-primary)">${e.v}</tspan></text>`).join('');
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="学習ノートの累計の推移">${axes(W, H, m, max, rows.map(r => r.day))}${paths}${labels}<line class="xh" y1="${m.t}" y2="${H - m.b}" stroke="var(--text-tertiary)" stroke-dasharray="3 3" opacity="0"/><rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/></svg><div class="tip"></div>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="覚えたことの累計の推移">${axes(W, H, m, max, rows.map(r => r.day))}${paths}${labels}<line class="xh" y1="${m.t}" y2="${H - m.b}" stroke="var(--text-tertiary)" stroke-dasharray="3 3" opacity="0"/><rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/></svg><div class="tip"></div>`;
   const svg = el.querySelector('svg'), tip = el.querySelector('.tip'), xh = el.querySelector('.xh');
   el.querySelector('.hit').addEventListener('mousemove', ev => {
     const b = svg.getBoundingClientRect(), sx = (ev.clientX - b.left) * W / b.width;
@@ -367,44 +431,45 @@ function lines(el, rows) {
   });
   el.querySelector('.hit').addEventListener('mouseleave', () => { tip.classList.remove('show'); xh.setAttribute('opacity', '0'); });
 }
-
 function table(el, rows, cols) {
   el.innerHTML = `<table class="data"><thead><tr><th>日付</th>${cols.map(c => `<th>${esc(c.label)}</th>`).join('')}</tr></thead><tbody>` +
     rows.slice().reverse().map(r => `<tr><td>${md(r.day)}</td>${cols.map(c => `<td class="num">${r[c.key]}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
 }
 
-function render(d) {
-  LAST = d;
-  $('ainame').textContent = d.name || 'AI新人';
-  document.title = (d.name || 'AI新人') + ' 成長ダッシュボード';
-  const t = d.totals;
-  $('t-self').innerHTML = (t.selfRate == null ? '–' : t.selfRate) + '<small>%</small>';
-  $('t-fix').innerHTML = (t.fixRate == null ? '–' : t.fixRate) + '<small>%</small>';
-  $('t-rules').innerHTML = d.rules.total + '<small>件</small>';
-  $('t-rules-note').textContent = `NG ${d.rules.count.NG}・勝ちパターン ${d.rules.count['勝ちパターン']}・ルール ${d.rules.count['ルール']}`;
-  $('t-consults').innerHTML = t.consults + '<small>件</small>';
-  $('t-consults-note').textContent = `累計（いま確認待ち ${t.pending}件）`;
-
-  $('phases').innerHTML = d.phases.map(p => `<div class="phase-row"><div class="phase-area">${esc(p.area)}</div>
-    <div class="ladder">${[1, 2, 3, 4].map(n => `<div class="step ${n < p.phase ? 'done' : n === p.phase ? 'now' : ''}">P${n}</div>`).join('')}</div>
-    <div class="streak" title="連続修正不要 ${p.streak}/3">${[0, 1, 2].map(n => `<b class="${n < p.streak ? 'on' : ''}"></b>`).join('')}</div></div>`).join('');
-
-  legend($('lg-daily'), STATUS); stacked($('c-daily'), d.daily); table($('tb-daily'), d.daily, STATUS);
-  legend($('lg-growth'), KINDS); lines($('c-growth'), d.rules.growth); table($('tb-growth'), d.rules.growth, KINDS);
-
+/* ---------- リスト ---------- */
+function renderLists(d) {
   const kc = Object.fromEntries(KINDS.map(k => [k.key, k.color]));
-  $('learn').innerHTML = d.rules.recent.length ? d.rules.recent.map(r => `<li><div class="rule">${esc(r.rule)}</div>
-    <div class="meta"><span class="chip"><i style="background:var(${kc[r.kind] || '--series-3'})"></i>${esc(r.kind)}</span>
+  const rec = d.rules.recent.filter(r => r.rule && r.rule.length > 12);
+  $('learn').innerHTML = rec.length ? rec.slice(0, 6).map(r => `<li><div class="rule">${esc(r.rule)}</div>
+    <div class="meta"><span class="chip"><i style="background:var(${kc[r.kind] || '--series-1'})"></i>${esc(r.kind)}</span>
     <span class="chip">${esc(r.area)}</span><span>出どころ：${esc(r.source)}</span><span class="num">${md(r.day)}</span>
     ${r.pending ? '<span class="chip pend">上司の承認待ち</span>' : ''}</div></li>`).join('') : '<li class="empty">まだありません</li>';
+
+  const b = d.buzz || { active: 0, watch: 0, archived: 0, recent: [] };
+  $('buzz-sum').innerHTML = `<span class="chip teal">現役 ${b.active}</span><span class="chip gold">要観察 ${b.watch}</span><span class="chip">アーカイブ ${b.archived}</span>`;
+  $('buzz').innerHTML = b.recent.length ? b.recent.map(x => `<li><div class="rule">${esc(x.name)}</div>
+    <div class="meta">${(x.media || []).map(m => `<span class="chip">${esc(m)}</span>`).join('')}${x.state === '要観察' ? '<span class="chip pend">要観察</span>' : ''}${x.day ? `<span>最終確認 <span class="num">${md(x.day)}</span></span>` : ''}</div>
+    ${x.flow ? `<div class="meta" style="color:var(--ink-2);font-size:12.5px">${esc(x.flow)}</div>` : ''}</li>`).join('')
+    : '<li class="empty">今夜から毎晩、AI新人がリサーチして型を貯めていきます。</li>';
 
   if (d.report) {
     $('rep-date').textContent = d.report.date + ' の学習日報';
     const blk = (h, v) => v ? `<h3>${h}</h3><p>${esc(v)}</p>` : '';
-    $('report').innerHTML = blk('上司の修正から', d.report.fromBoss) + blk('議事録から', d.report.fromMinutes) + blk('市場から', d.report.fromMarket) || '<p class="empty">内容がありません</p>';
+    $('report').innerHTML = (blk('上司の修正から', d.report.fromBoss) + blk('議事録から', d.report.fromMinutes) + blk('市場から', d.report.fromMarket)) || '<p class="empty">内容がありません</p>';
   } else {
     $('report').innerHTML = '<p class="empty">夜の自己学習が始まると、ここに毎朝の学習日報が表示されます。</p>';
   }
+}
+
+let LAST = null;
+function render(d) {
+  LAST = d;
+  $('ainame').textContent = d.name || 'AI新人';
+  document.title = (d.name || 'AI新人') + ' ステータス';
+  renderHero(d); renderStats(d); renderSkills(d);
+  legend($('lg-daily'), STATUS); stacked($('c-daily'), d.daily); table($('tb-daily'), d.daily, STATUS);
+  legend($('lg-growth'), KINDS); lines($('c-growth'), d.rules.growth); table($('tb-growth'), d.rules.growth, KINDS);
+  renderLists(d);
   $('live').classList.remove('off');
   const u = new Date(d.updatedAt);
   $('updated').textContent = 'ライブ更新 · ' + u.toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' 時点';
@@ -428,7 +493,7 @@ async function load() {
     $('updated').textContent = '接続できません';
   }
 }
-let LAST = null, rz;
+let rz;
 window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (LAST) render(LAST); }, 150); });
 load();
 setInterval(load, 5 * 60 * 1000);
