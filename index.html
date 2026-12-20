@@ -213,6 +213,18 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 .kpi .d{font-size:12px;color:var(--ink-2);line-height:1.5}
 .kpi .d .num{font-weight:600;color:var(--ink)}
 .kpi .up{color:var(--teal-deep);font-weight:800}.kpi .down{color:var(--red-deep);font-weight:800}
+.rules-def summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;cursor:pointer;list-style:none}
+.rules-def summary::-webkit-details-marker{display:none}
+.rules-def summary h2{margin:0;font-size:18px;font-weight:900}
+.rules-def summary h2::after{content:" ＋";color:var(--ink-3);font-weight:700}
+.rules-def[open] summary h2::after{content:" −"}
+.rules-def summary .en{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--ink-3)}
+.defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:14px}
+.defs h3{margin:0 0 8px;font-size:14.5px;font-weight:900}
+.defs p{margin:8px 0 0;font-size:12px;color:var(--ink-2);line-height:1.6}
+.defs table{margin-top:6px}
+.defs table.data th,.defs table.data td{text-align:left}
+@media(max-width:1000px){.defs{grid-template-columns:1fr}}
 .note{margin-top:8px;font-size:11.5px;color:var(--ink-3);line-height:1.6}
 @media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}}
 @media(max-width:1000px){.grid-hero,.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}}
@@ -257,13 +269,50 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
       <div class="ph"><h2>考え方の能力値</h2><span class="links"><a class="nlink" data-n="rules" target="_blank" rel="noopener">学習ノート</a></span></div>
       <p class="sub">上司の修正・議事録・市場から学ぶほど、数値が上がります</p>
       <div class="radar-wrap"><div class="radar" id="radar"></div><ul class="slist" id="stats"></ul></div>
-      <p class="howto">率の能力値はこれまでの相談の実績、件数の能力値は覚えたことの数から計算しています。件数の能力値は3件ごとにLvが1つ上がり、30件で六角形の外側に届きます。</p>
+      <p class="howto">％の能力値は相談の実績、Lvの能力値は「上司が承認した、自分で学んだこと」の数で決まります（初期設定・承認待ち・整理前の重複は数えません）。各Lvの意味は下の「レベルの決め方」にあります。</p>
     </div>
   </section>
 
   <section class="mt">
     <div class="ph" style="padding:0 6px"><h2>業務スキル</h2><span class="links"><a class="nlink" data-n="pack" target="_blank" rel="noopener">業務パック</a><a class="nlink" data-n="phase" target="_blank" rel="noopener">配属とフェーズ</a></span></div>
     <div class="grid3" id="skills"></div>
+  </section>
+
+  <section class="panel mt">
+    <details class="rules-def">
+      <summary><h2>レベルの決め方</h2><span class="en">HOW LEVELS WORK</span></summary>
+      <div class="defs">
+        <div>
+          <h3>全体のLv（経験値）</h3>
+          <table class="data"><tbody>
+            <tr><td>上司が承認した学び 1件</td><td class="num">+10</td></tr>
+            <tr><td>修正なしで終わった相談 1件（修正された相談は0）</td><td class="num">+2</td></tr>
+            <tr><td>業務のフェーズが1つ上がる</td><td class="num">+50</td></tr>
+          </tbody></table>
+          <p>上のLvほど必要な経験値が増えます：Lv2＝100／Lv3＝300／Lv5＝1,000／Lv8＝2,800／Lv12＝6,600</p>
+          <table class="data"><thead><tr><th>Lv</th><th>称号</th></tr></thead><tbody>
+            <tr><td class="num">1〜2</td><td>見習いクルー</td></tr><tr><td class="num">3〜4</td><td>甲板員</td></tr><tr><td class="num">5〜7</td><td>航海士</td></tr><tr><td class="num">8〜11</td><td>一等航海士</td></tr><tr><td class="num">12〜</td><td>副船長</td></tr>
+          </tbody></table>
+        </div>
+        <div>
+          <h3>能力値のLv（判断の型・守り・現場理解・トレンド感度）</h3>
+          <table class="data"><thead><tr><th>Lv</th><th>件数</th><th>意味</th></tr></thead><tbody>
+            <tr><td class="num">1</td><td class="num">0〜1</td><td>まだ学びがない</td></tr><tr><td class="num">2</td><td class="num">2〜4</td><td>教わった</td></tr><tr><td class="num">3</td><td class="num">5〜9</td><td>型を知っている</td></tr><tr><td class="num">4</td><td class="num">10〜19</td><td>自分で使える</td></tr><tr><td class="num">5</td><td class="num">20〜34</td><td>使いこなせる</td></tr><tr><td class="num">6</td><td class="num">35〜49</td><td>応用できる</td></tr><tr><td class="num">7</td><td class="num">50〜</td><td>人に教えられる（最大）</td></tr>
+          </tbody></table>
+          <p>判断の型＝承認された勝ちパターン／守り＝承認されたNG／現場理解＝上司の修正・議事録からの承認済みの学び／トレンド感度＝現役のバズの型＋承認された市場の学び</p>
+        </div>
+        <div>
+          <h3>業務のフェーズ（どこまで任せるか）</h3>
+          <table class="data"><thead><tr><th>フェーズ</th><th>上司の確認</th><th>上がる条件</th></tr></thead><tbody>
+            <tr><td>P1 見習い</td><td>毎回</td><td>修正なし5回連続でP2へ</td></tr>
+            <tr><td>P2 半人前</td><td>自信80%未満の時</td><td>修正なし10回連続でP3へ</td></tr>
+            <tr><td>P3 一人前</td><td>自信60%未満の時</td><td>修正なし20回連続でP4へ</td></tr>
+            <tr><td>P4 任せて安心</td><td>報告だけ</td><td>最高</td></tr>
+          </tbody></table>
+          <p>修正・却下が入ると連続回数は0に戻ります。どのフェーズでも、判断が要る相談は必ず上司に回ります。</p>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="panel mt">
@@ -320,7 +369,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
       <div><b><i>2</i>AI新人が考える</b>業務パック（業務の種類とナレッジ）・マネジメントの基本・学習ノートを読んで返す</div>
       <div><b><i>3</i>上司が確認</b>フェーズに応じて上司が承認・修正。修正はそのまま学びになる</div>
       <div><b><i>4</i>夜に自己学習</b>相談ログ・1on1や研修の議事録・市場の最新情報から学ぶ</div>
-      <div><b><i>5</i>育ってフェーズUP</b>修正なしが3回続くと、その業務を任せられる範囲が広がる。業務パックを差し替えれば別の業務も任せられる</div>
+      <div><b><i>5</i>育ってフェーズUP</b>修正なしが続くと（P2へ5回・P3へ10回・P4へ20回連続）、その業務を任せられる範囲が広がる。業務パックを差し替えれば別の業務も任せられる</div>
     </div>
   </section>
 
@@ -357,24 +406,37 @@ const PHASE = [
   { t: '一人前', d: 'ほぼ任せられる' },
   { t: '任せて安心', d: '報告だけでOK' }
 ];
-const TITLES = [[1, '見習いクルー'], [3, '甲板員'], [6, '航海士'], [10, '一等航海士'], [15, '副船長']];
+const TITLES = [[1, '見習いクルー'], [3, '甲板員'], [5, '航海士'], [8, '一等航海士'], [12, '副船長']];
 
-/* ---------- レベル計算（ルールは画面にも書いている） ---------- */
+/* ---------- レベル計算（ルールは画面の「レベルの決め方」にも書いている） ---------- */
+// 数えるのは「上司が承認した、自分で学んだこと」だけ。初期設定・承認待ち・整理前の重複は数えない
+const LRN = d => (d.rules && d.rules.learned) || { total: 0, count: {}, fromSource: {}, market: 0 };
+const okCount = d => { const b = d.totals.byStatus || {}; return (b['自動返信'] || 0) + (b['上司承認'] || 0); };
+const EXP_RULE = 10, EXP_OK = 2, EXP_PHASE = 50;
+const lvNeed = L => 50 * L * (L - 1); // Lv L に届く累計EXP（Lv2=100, Lv3=300, Lv5=1000, Lv8=2800, Lv12=6600）
 function calcLevel(d) {
-  const exp = d.rules.total * 10 + (d.totals.decided || 0) * 3 + d.phases.reduce((a, p) => a + (p.phase - 1) * 30, 0);
-  return { exp, lv: Math.floor(exp / 100) + 1, into: exp % 100 };
+  const exp = LRN(d).total * EXP_RULE + okCount(d) * EXP_OK + d.phases.reduce((a, p) => a + (p.phase - 1) * EXP_PHASE, 0);
+  const lv = Math.floor((1 + Math.sqrt(1 + 4 * exp / 50)) / 2);
+  const lo = lvNeed(lv), hi = lvNeed(lv + 1);
+  return { exp, lv, into: Math.round((exp - lo) / (hi - lo) * 100), left: hi - exp };
 }
-const cntLv = n => ({ lv: Math.min(Math.floor(n / 3) + 1, 11), pct: Math.min(n, 30) / 30 * 100, left: 3 - (n % 3), max: n >= 30 });
+// 能力値のLv：件数の区切りと、その段階の意味
+const BANDS = [[0, 'まだ学びがない'], [2, '教わった'], [5, '型を知っている'], [10, '自分で使える'], [20, '使いこなせる'], [35, '応用できる'], [50, '人に教えられる']];
+const cntLv = n => {
+  const lv = BANDS.filter(b => n >= b[0]).length, next = BANDS[lv];
+  return { lv, meaning: BANDS[lv - 1][1], pct: Math.min(n, 50) / 50 * 100, left: next ? next[0] - n : 0, max: !next };
+};
 
 function renderHero(d) {
   const L = calcLevel(d);
   $('lv').textContent = L.lv;
   $('lv-bar').style.width = L.into + '%';
-  $('lv-next').innerHTML = `EXP <span class="num">${L.exp}</span> · 次のLvまで <span class="num">${100 - L.into}</span>`;
+  $('lv-next').innerHTML = `EXP <span class="num">${L.exp}</span> · 次のLvまで <span class="num">${L.left}</span>`;
   $('hero-title').textContent = TITLES.filter(t => L.lv >= t[0]).pop()[1];
   $('hero-name').textContent = d.name || 'AI新人';
-  $('h-self').innerHTML = (d.totals.selfRate == null ? '–' : d.totals.selfRate) + '<em>%</em>';
-  $('h-rules').innerHTML = d.rules.total + '<em>件</em>';
+  const ar = d.totals.autoRate === undefined ? d.totals.selfRate : d.totals.autoRate;
+  $('h-self').innerHTML = (ar == null ? '–' : ar) + '<em>%</em>';
+  $('h-rules').innerHTML = LRN(d).total + '<em>件</em>';
   $('h-consults').innerHTML = d.totals.consults + '<em>件</em>';
   const pk = d.pack || {};
   $('hero-cls').textContent = '業務パック：' + (pk.name || 'APマネジメント') + ' · 部下AI';
@@ -386,27 +448,27 @@ function renderHero(d) {
   if (pk.who) $('flow-who').textContent = pk.who.replace(/（.*?）/, '') + 'が相談';
   // 次に目指すこと：昇格に近い業務と、Lvアップに近い能力値から3つ
   const q = [];
-  d.phases.filter(p => p.phase < 4).forEach(p => q.push({ t: `${p.area}をフェーズ${p.phase + 1}へ`, s: `修正なしをあと${3 - p.streak}回`, left: 3 - p.streak, xp: '+30 EXP' }));
-  const c = d.rules.count, src = d.rules.fromSource || {};
-  [['判断の型', c['勝ちパターン'] || 0, '勝ちパターン'], ['守り', c.NG || 0, 'NG'], ['現場理解', (src['上司の修正'] || 0) + (src['議事録'] || 0), '上司の修正・議事録からの学び'], ['トレンド感度', ((d.buzz && d.buzz.active) || 0) + (d.rules.market || 0), 'バズの型・市場の学び']]
-    .forEach(([nm, n, what]) => { const x = cntLv(n); if (n < 30) q.push({ t: `${nm}をLv.${x.lv + 1}へ`, s: `${what}をあと${x.left}件`, left: x.left, xp: '+' + x.left * 10 + ' EXP' }); });
+  d.phases.filter(p => p.phase < 4).forEach(p => { const need = p.need || 3; q.push({ t: `${p.area}をフェーズ${p.phase + 1}へ`, s: `修正なしの連続をあと${need - p.streak}回`, left: need - p.streak, xp: '+' + EXP_PHASE + ' EXP' }); });
+  abilityCounts(d).forEach(([nm, n, what]) => { const x = cntLv(n); if (!x.max) q.push({ t: `${nm}をLv.${x.lv + 1}へ`, s: `${what}をあと${x.left}件（→${BANDS[x.lv][1]}）`, left: x.left, xp: nm === 'トレンド感度' ? '' : '+' + x.left * EXP_RULE + ' EXP' }); });
   q.sort((a, b) => a.left - b.left);
-  $('quests').innerHTML = q.slice(0, 3).map(x => `<li><span class="ck"></span><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="xpc">${x.xp}</span></li>`).join('');
+  $('quests').innerHTML = q.slice(0, 3).map(x => `<li><span class="ck"></span><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${x.xp ? `<span class="xpc">${x.xp}</span>` : '<span></span>'}</li>`).join('');
+}
+function abilityCounts(d) {
+  const l = LRN(d), c = l.count || {}, src = l.fromSource || {};
+  return [['判断の型', c['勝ちパターン'] || 0, '承認された勝ちパターン'], ['守り', c.NG || 0, '承認されたNG'], ['現場理解', (src['上司の修正'] || 0) + (src['議事録'] || 0), '上司の修正・議事録からの承認済みの学び'], ['トレンド感度', ((d.buzz && d.buzz.active) || 0) + (l.market || 0), '現役のバズの型・承認された市場の学び']];
 }
 
 function renderStats(d) {
-  const t = d.totals, c = d.rules.count, s = d.rules.fromSource || {};
-  const field = (s['上司の修正'] || 0) + (s['議事録'] || 0);
-  const trend = ((d.buzz && d.buzz.active) || 0) + (d.rules.market || 0);
+  const t = d.totals, ac = abilityCounts(d);
   const pct = (name, sub, v, cls) => ({ name, sub, cls, bar: v == null ? 0 : v, plain: (v == null ? '–' : v) + '%', val: `<b>${v == null ? '–' : v}</b>%`, note: '' });
-  const cnt = (name, sub, n, cls, unit) => { const x = cntLv(n); return { name, sub, cls, bar: x.pct, plain: 'Lv.' + x.lv, val: `Lv.<b>${x.lv}</b>`, note: x.max ? `${n}${unit}・最大` : `${n}${unit}・次まであと${x.left}` }; };
+  const cnt = (name, sub, n, cls, unit) => { const x = cntLv(n); return { name, sub, cls, bar: x.pct, plain: 'Lv.' + x.lv, val: `Lv.<b>${x.lv}</b>`, note: `${x.meaning}・${n}${unit}` + (x.max ? '・最大' : `・次まであと${x.left}`) }; };
   const rows = [
     pct('自走力', '上司なしで完結', t.autoRate === undefined ? t.selfRate : t.autoRate, 'teal'),
     pct('正確さ', '修正なしの割合', t.fixRate == null ? null : 100 - t.fixRate, 'teal'),
-    cnt('判断の型', '勝ちパターン', c['勝ちパターン'] || 0, 'gold', '件'),
-    cnt('守り', 'NGを避ける', c.NG || 0, 'red', '件'),
-    cnt('現場理解', '上司の修正・議事録', field, 'violet', '件'),
-    cnt('トレンド感度', 'バズの型・市場', trend, 'gold', '件')
+    cnt('判断の型', '勝ちパターン', ac[0][1], 'gold', '件'),
+    cnt('守り', 'NGを避ける', ac[1][1], 'red', '件'),
+    cnt('現場理解', '上司の修正・議事録', ac[2][1], 'violet', '件'),
+    cnt('トレンド感度', 'バズの型・市場', ac[3][1], 'gold', '件')
   ];
   $('stats').innerHTML = rows.map(r => `<li><span class="nm">${r.name}<small>${r.sub}</small></span><span class="vv">${r.val}${r.note ? `<small>${r.note}</small>` : ''}</span></li>`).join('');
   radar($('radar'), rows);
@@ -441,7 +503,7 @@ function renderSkills(d) {
       <div class="skill-h"><div><h3>${esc(p.area)}</h3><p>${esc(desc[p.area] || '')}</p></div><div class="rank">${medal}</div></div>
       <div class="chips"><span class="chip red">フェーズ${p.phase}・${PHASE[p.phase].t}</span><span class="chip">${PHASE[p.phase].d}</span></div>
       <div class="pr">${[1, 2, 3, 4].map(n => `<div class="${n < p.phase ? 'done' : n === p.phase ? 'on' : ''}"><i>P${n}</i>${PHASE[n].t}</div>`).join('')}</div>
-      <div class="row"><span>${p.phase < 4 ? '昇格まで：修正なしの連続' : '最高フェーズに到達'}</span><b>${p.phase < 4 ? p.streak + ' / 3' : 'MAX'}</b></div>
+      <div class="row"><span>${p.phase < 4 ? '昇格まで：修正なしの連続' : '最高フェーズに到達'}</span><b>${p.phase < 4 ? p.streak + ' / ' + (p.need || 3) : 'MAX'}</b></div>
       <div class="xp gold"><i style="width:${p.phase < 4 ? Math.max(p.streak / 3 * 100, 2) : 100}%"></i></div>
       <div class="row"><span>覚えたルール</span><b>${byArea[p.area] || 0}件</b></div>
       <div class="row"><span>受けた相談</span><b>${byType[p.area] || 0}件</b></div>
