@@ -569,7 +569,7 @@ function renderGrowth(d) {
   const cols = [{ key: 'consults', label: '相談' }, { key: 'decided', label: '判断済み' }, { key: 'accuracy', label: '正確さ', unit: '%' }, { key: 'autoRate', label: 'AIだけで完結', unit: '%' }, { key: 'yenPer', label: '1件あたり(円)' }];
   cols.week = true;
   table($('tb-weekly'), g.weekly || [], cols);
-  $('g-note').textContent = `週は月曜はじまり。白抜きの点は、判断済みが5件未満の週（数字がブレやすいので比較に使わない）。コストは${c.since ? md(c.since) : ''}以降の相談で計算し、1ドル${c.rate || 150}円で換算。`;
+  $('g-note').textContent = `週は月曜はじまり。白抜きの点は、判断済みが5件未満の週（数字がブレやすいので、線でつながず比較にも使わない）。コストは${c.since ? md(c.since) : ''}以降の相談で計算し、1ドル${c.rate || 150}円で換算。`;
 }
 function pctLines(el, rows) {
   if (!rows.length) { el.innerHTML = '<p class="empty">相談が届くと、ここに週ごとの推移が出ます。</p>'; return; }
@@ -581,8 +581,10 @@ function pctLines(el, rows) {
     let dstr = '', pen = false, lastI = -1;
     rows.forEach((r, i) => {
       if (r[k.key] == null) { pen = false; return; }
-      dstr += (pen ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(r[k.key]).toFixed(1) + ' '; pen = true; lastI = i;
       const weak = r.decided < 5;
+      if (weak) pen = false; // 件数が少ない週は線でつながない（点だけ）
+      else { dstr += (pen ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(r[k.key]).toFixed(1) + ' '; pen = true; }
+      lastI = i;
       dots += `<circle cx="${X(i)}" cy="${Y(r[k.key])}" r="4.5" fill="${weak ? 'var(--surface-1)' : `var(${k.color})`}" stroke="${weak ? `var(${k.color})` : 'var(--surface-1)'}" stroke-width="2"/>`;
     });
     paths += `<path d="${dstr}" fill="none" stroke="var(${k.color})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
