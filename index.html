@@ -227,6 +227,46 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 @media(max-width:1000px){.defs{grid-template-columns:1fr}}
 .note{margin-top:8px;font-size:11.5px;color:var(--ink-3);line-height:1.6}
 @media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}}
+/* タブ */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:wrap;background:rgba(255,249,247,.92);backdrop-filter:blur(8px);padding:8px;border:2px solid var(--line);border-radius:999px;margin-bottom:20px;box-shadow:var(--shadow)}
+.tabs a{flex:1 1 auto;text-align:center;text-decoration:none;color:var(--ink-2);font-weight:900;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.tabs a.on{background:var(--red);color:#fff;box-shadow:0 6px 14px var(--red-glow)}
+.tab[hidden]{display:none}
+.lead{font-size:16.5px;line-height:1.9;margin:0 0 6px}
+.lead b{color:var(--red)}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.big div{border:2px solid var(--line);border-radius:20px;padding:14px 16px;background:#fff}
+.big small{display:block;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.big b{display:block;font-family:var(--mono);font-size:32px;font-weight:600;line-height:1.3}
+.big b em{font-style:normal;font-family:var(--round);font-size:13px;color:var(--ink-2);margin-left:3px}
+.big span{font-size:11.5px;color:var(--ink-3)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:2px solid var(--line);border-radius:20px;padding:16px 18px;background:#fff}
+.card h3{margin:0 0 6px;font-size:15.5px;font-weight:900;display:flex;gap:8px;align-items:center}
+.card h3 .n{font-family:var(--mono);font-size:12px;background:var(--red);color:#fff;border-radius:8px;padding:1px 7px}
+.card p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.7}
+.card .io{margin-top:8px;font-size:12px;color:var(--ink-2);line-height:1.7}
+.card .io b{color:var(--ink);font-weight:800}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:0 8px;margin-left:auto;background:var(--teal-wash);color:var(--teal-deep)}
+.tag.w{background:var(--gold-wash);color:var(--gold-deep)}
+.lane{border:2px solid var(--line);border-radius:22px;padding:16px 18px;background:#fff}
+.lane+.lane{margin-top:14px}
+.lane h3{margin:0 0 10px;font-size:15.5px;font-weight:900}
+.lane h3 small{font-weight:700;color:var(--ink-3);font-size:12px;margin-left:8px}
+.steps{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.steps>div{flex:1 1 150px;border-radius:16px;padding:10px 12px;background:var(--bg);font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.steps>div b{display:block;color:var(--ink);font-size:13.5px}
+.steps>i{align-self:center;font-style:normal;color:var(--red);font-weight:900}
+.steps .mcp{background:var(--teal-wash)}
+.steps .db{background:var(--gold-wash)}
+.req td:first-child{font-weight:900;white-space:nowrap}
+.req td:nth-child(2){color:var(--teal-deep);font-weight:900;white-space:nowrap}
+.req td{vertical-align:top}
+table.data.req td{text-align:left}
+.ok{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rm li{margin-bottom:8px}
+.rm{margin:0;padding-left:1.2em;font-size:14px;line-height:1.8}
+@media(max-width:1000px){.big{grid-template-columns:1fr 1fr}.cards,.ok{grid-template-columns:1fr}.steps>i{display:none}}
 @media(max-width:1000px){.grid-hero,.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.slist{grid-template-columns:1fr}.app{padding:14px}.stat{grid-template-columns:6.4em minmax(0,1fr) 3.6em;gap:10px}.stat .vv small{display:none}.hero-stats{grid-template-columns:1fr 1fr 1fr}.lv b{font-size:44px}.flow{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -237,12 +277,202 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
   <header class="top">
     <div class="brand">
       <img src="assets/wheel.webp" alt="">
-      <div><small>AI SHINJIN · STATUS</small><h1><span id="ainame">AI新人</span>のステータス</h1></div>
+      <div><small>AI SHINJIN · 上司の修正から学び、毎晩育つ部下AI</small><h1><span id="ainame">AI新人</span></h1></div>
     </div>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="nlink" data-n="home" target="_blank" rel="noopener">Notionで全体を見る</a><div class="live off" id="live"><i></i><span id="updated">読み込み中…</span></div></div>
   </header>
   <div id="err" class="err" hidden></div>
 
+  <nav class="tabs" id="tabs">
+    <a href="#about" data-t="about">うめ2号とは</a>
+    <a href="#status" data-t="status">ライブステータス</a>
+    <a href="#how" data-t="how">仕組み</a>
+    <a href="#parts" data-t="parts">スキル・DB・MCP</a>
+    <a href="#next" data-t="next">これから</a>
+  </nav>
+
+  <!-- ========== うめ2号とは ========== -->
+  <div class="tab" id="tab-about">
+    <section class="panel">
+      <div class="ph"><h2>うめ2号とは</h2><span class="en">WHAT IT IS</span></div>
+      <p class="lead">APマネジメントの現場で、上司（梅原）の代わりに<b>アポインター（AP）からのLINE相談に一次対応する部下AI</b>です。DMの返し方・アカウント運用・毎日の数字報告に答え、迷う相談だけを上司に回します。</p>
+      <p class="lead">上司が返信を直すと、その違いを<b>ルールとして覚えます</b>。毎晩3時には、相談ログ・1on1や研修の議事録・市場の最新情報から<b>自分で勉強</b>し、朝に学習日報を上司へ届けます。育つほど任せられる範囲が広がります。</p>
+      <div class="big">
+        <div><small>実際のAPから受けた相談</small><b id="a-consults">–<em>件</em></b><span id="a-since">運用開始から</span></div>
+        <div><small>正確さ（上司が直さずに済んだ）</small><b id="a-acc">–<em>%</em></b><span id="a-accw">直近の週</span></div>
+        <div><small>相談1件あたりのコスト</small><b id="a-cost">–</b><span>Claude APIの実費（1ドル150円換算）</span></div>
+        <div><small>いま使っている記憶</small><b id="a-mem">–<em>件</em></b><span>上司が承認したルール</span></div>
+      </div>
+      <p class="note">数字はライブで更新されます（APの名前・相談内容は公開していません）。</p>
+    </section>
+
+    <section class="grid2 mt">
+      <div class="panel">
+        <div class="ph"><h2>解決したいこと</h2><span class="en">PROBLEM</span></div>
+        <ul class="rm">
+          <li>APからの相談が増えるほど、上司の時間がLINEの返信で埋まる</li>
+          <li>返す人や日によって、助言の質がばらつく</li>
+          <li>誰が・どこでつまずいているかを、上司がつかみきれない</li>
+          <li>上司の「育て方のコツ」が、上司の頭の中にしかない</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="ph"><h2>うめ2号がやること</h2><span class="en">SOLUTION</span></div>
+        <ul class="rm">
+          <li><b>すぐ返す</b>：リッチメニューで相談の種類を選び、送ると数十秒で返信案が届く</li>
+          <li><b>任せ方を選べる</b>：業務ごとにフェーズ（P1〜P4）があり、上司の確認の量が変わる</li>
+          <li><b>覚える</b>：上司の修正・⭐お手本・NGが、学習ノートのルールになる</li>
+          <li><b>見える</b>：APごとのカルテと、このページで状況が分かる</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel mt">
+      <div class="ph"><h2>1日の流れ</h2><span class="en">A DAY</span></div>
+      <div class="steps">
+        <div><b>① APが相談</b>LINEのメニューで「DM相談」などを選び、スクショや数字を送る</div><i>→</i>
+        <div><b>② うめ2号が返す</b>業務ナレッジ・上司のマネジメントの基本・学習ノート・APカルテを読んで返信案を作る</div><i>→</i>
+        <div><b>③ 迷う相談は上司へ</b>上司のLINEに承認カード。そのまま送る／直して送る／⭐お手本／NG</div><i>→</i>
+        <div><b>④ 修正から学ぶ</b>直された点をルールにして、次の返信から使う</div><i>→</i>
+        <div><b>⑤ 夜に自己学習</b>3時に8つのスキルで勉強し、朝に学習日報を上司へ</div>
+      </div>
+    </section>
+
+    <section class="panel mt">
+      <div class="ph"><h2>研修の要件との対応</h2><span class="en">REQUIREMENTS</span></div>
+      <table class="data req"><tbody>
+        <tr><td>Web公開</td><td>✅</td><td>このページ（GitHub Pages）。ライブのステータスを、名前・相談内容を伏せて公開。LINE公式アカウントも実際のAPが利用中</td></tr>
+        <tr><td>スキル5つ以上</td><td>✅ 8つ</td><td>夜間学習のスキル①〜⑧（「スキル・DB・MCP」タブ）。手順はNotionのページに書かれ、毎晩それを読んで動く</td></tr>
+        <tr><td>DB接続</td><td>✅ 7つ</td><td>Notionのデータベース7つ（相談ログ・学習ノート・学習日報・配属とフェーズ・バズの型・DMカルテ・APカルテ）に読み書き</td></tr>
+        <tr><td>完成品の中でMCP2つ以上</td><td>✅ 2つ</td><td>夜間学習で Notion MCP（ログ・議事録・ノートの読み書き）と Google Calendar MCP（会議の確認・翌日の予習）を使用。ほかにWeb検索</td></tr>
+      </tbody></table>
+    </section>
+  </div>
+
+  <!-- ========== 仕組み ========== -->
+  <div class="tab" id="tab-how" hidden>
+    <section class="panel">
+      <div class="ph"><h2>仕組み（2つの層）</h2><span class="en">ARCHITECTURE</span></div>
+      <p class="sub">相談にすぐ返す層は速さと安定のためAPIに直接つなぎ、自分で育つ層はMCPでNotionとGoogleカレンダーを使って学ぶ</p>
+      <div class="lane">
+        <h3>すぐ返す層<small>相談のたび・数十秒</small></h3>
+        <div class="steps">
+          <div><b>LINE公式アカウント</b>リッチメニュー／文章・スクショ</div><i>→</i>
+          <div><b>Google Apps Script</b>Webhookで受信。続けて届いたスクショは1つにまとめる</div><i>→</i>
+          <div><b>Claude（振り分け）</b>Haikuで相談の種類と、聞き返しか助言かを判定</div><i>→</i>
+          <div><b>Claude（返信）</b>DMスクショはHaikuで2回文字起こし→一致時のみ文字で渡す。助言はSonnet、軽い返事はHaiku</div><i>→</i>
+          <div class="db"><b>Notion</b>相談ログ・APカルテ・DMカルテに記録。フェーズに応じて上司へ承認カード</div>
+        </div>
+      </div>
+      <div class="lane">
+        <h3>自分で育つ層<small>毎晩3:09（クラウドで自動実行）</small></h3>
+        <div class="steps">
+          <div><b>Claude（定期タスク）</b>Notionのスキルページを読んで、①〜⑧を順に実行</div><i>→</i>
+          <div class="mcp"><b>Notion MCP</b>相談ログ・議事録・学習ノート・学習日報・バズの型を読み書き</div><i>＋</i>
+          <div class="mcp"><b>Google Calendar MCP</b>その日の1on1・研修を探し、翌日の会議の予習を作る</div><i>＋</i>
+          <div><b>Web検索</b>Instagramの仕様・法令・バズの型（公式・一次情報を優先）</div><i>→</i>
+          <div class="db"><b>学習ノート（承認待ち）</b>上司が承認したものだけ、翌日から返信に使う</div>
+        </div>
+      </div>
+      <div class="lane">
+        <h3>見える化<small>このページ</small></h3>
+        <div class="steps">
+          <div class="db"><b>Notion</b>ログ・ノート・日報・フェーズ</div><i>→</i>
+          <div><b>Apps Script（集計API）</b>名前・URL・長い数字を伏せて集計（5分キャッシュ）</div><i>→</i>
+          <div><b>GitHub Pages</b>このページ。5分ごとに自動で最新化</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel mt">
+      <div class="ph"><h2>品質とコストの工夫</h2><span class="en">QUALITY</span></div>
+      <div class="ok">
+        <div class="card"><h3>安く</h3><p>振り分けと軽い返事は安いHaiku、判断が要る助言だけSonnet。共通の知識はキャッシュして2回目以降は1/10〜1/20の料金に。DMのスクショは文字に起こしてから渡し、画像代を節約。相談1件あたり約8円。</p></div>
+        <div class="card"><h3>ミスなく</h3><p>返事は決まった形（JSON）で受け取り、書き崩れで止まらない。文字起こしは2回読んで一致した時だけ使い、少しでも怪しければ画像のまま。判断が要る相談（お金・人間関係・トラブル等）は必ず上司へ。</p></div>
+        <div class="card"><h3>安全に</h3><p>覚えるのは上司が承認したルールだけ。記憶は週1回整理して重複をまとめ、最小の件数で持つ。公開ページには名前・相談内容を出さない。見込み客の名前はカルテで伏せ字にする。</p></div>
+      </div>
+    </section>
+
+    <section class="panel mt">
+      <div class="ph"><h2>ほかの業務にも使える</h2><span class="en">REUSABLE</span></div>
+      <p class="lead">任せる業務は、Notionの<b>「業務パック」ページ</b>に書いてあります（業務の種類・受け答えの方針・上司に回す相談・最初のあいさつ・ナレッジの子ページ）。このページを差し替えるだけで、同じ仕組みのまま受講生サポートや新人営業の相談役など、別の業務の部下AIになります。名前もスクリプトの設定ひとつで変えられます。</p>
+    </section>
+  </div>
+
+  <!-- ========== スキル・DB・MCP ========== -->
+  <div class="tab" id="tab-parts" hidden>
+    <section class="panel">
+      <div class="ph"><h2>スキル（夜間学習の8つ）</h2><span class="en">SKILLS</span></div>
+      <p class="sub">手順はNotionのスキルページに書いてあり、毎晩3:09に定期タスクがそれを読んで順に実行する</p>
+      <div class="cards">
+        <div class="card"><h3><span class="n">①</span>相談ログの振り返り<span class="tag">毎晩</span></h3><p>その日の相談を数え、上司に直された返信と元の案を比べて、次に活かすルール候補を出す。</p><div class="io"><b>読む</b> 相談ログ ／ <b>残す</b> ルール候補・日報の数字</div></div>
+        <div class="card"><h3><span class="n">②</span>議事録から現場を学ぶ<span class="tag">毎晩</span></h3><p>Googleカレンダーでその日の1on1・研修を確かめ、議事録から上司の問いかけ方や教えている型を学ぶ。運営系の会議は読まない。</p><div class="io"><b>読む</b> カレンダー（MCP）・議事録 ／ <b>残す</b> ルール候補</div></div>
+        <div class="card"><h3><span class="n">③</span>最新知識を集める<span class="tag">毎晩</span></h3><p>曜日ごとのテーマで、Instagram／Threadsの仕様変更・勧誘や副業の法令・DM対応の実務を、公式・一次情報から集める。</p><div class="io"><b>読む</b> Web検索 ／ <b>残す</b> 市場の学び</div></div>
+        <div class="card"><h3><span class="n">④</span>学習ノートに登録<span class="tag">毎晩</span></h3><p>①〜③の候補を、既存ルールとの重複・矛盾・具体性で確かめてから「承認待ち」で登録（1晩最大5件）。</p><div class="io"><b>読む</b> 学習ノート ／ <b>残す</b> 学習ノート（承認待ち）</div></div>
+        <div class="card"><h3><span class="n">⑤</span>学習日報と明日の予習<span class="tag">毎晩</span></h3><p>①〜④の結果を日報にまとめ、翌日の会議ごとに直近の相談の傾向から予習を書く。朝、上司のLINEに届く。</p><div class="io"><b>読む</b> カレンダー（MCP）・相談ログ ／ <b>残す</b> 学習日報</div></div>
+        <div class="card"><h3><span class="n">⑥</span>バズの型を集める<span class="tag">毎晩</span></h3><p>リール・Threadsで今伸びている投稿の「まねできる構成」を集め、アカウント相談で提案に使う。</p><div class="io"><b>読む</b> Web検索 ／ <b>残す</b> バズの型ナレッジ</div></div>
+        <div class="card"><h3><span class="n">⑦</span>バズの型を見直す<span class="tag w">毎週日曜</span></h3><p>再確認できない型・古い型をアーカイブへ。いま効く型だけを「現役」に残す。</p><div class="io"><b>読む</b> バズの型ナレッジ ／ <b>残す</b> 状態とアーカイブ理由</div></div>
+        <div class="card"><h3><span class="n">⑧</span>記憶の整理<span class="tag w">毎週日曜</span></h3><p>学習ノートの重複・言い換えをまとめ、ナレッジに書いてあるものは外す。意味は1つも落とさず、件数を最小に。</p><div class="io"><b>読む</b> 学習ノート・ナレッジ ／ <b>残す</b> 統合したルール・日報の「記憶の整理」</div></div>
+        <div class="card" style="background:var(--bg)"><h3>相談に答える力（リアルタイム）</h3><p>種類の振り分け／DMスクショの2回文字起こし／見込み客ごとのDMカルテ／APカルテ／フェーズに応じた上司確認／修正・⭐お手本・NGからの学習。</p></div>
+      </div>
+    </section>
+
+    <section class="grid2 mt">
+      <div class="panel">
+        <div class="ph"><h2>データベース（Notion）</h2><span class="en">DATABASES</span></div>
+        <table class="data req"><tbody>
+          <tr><td>相談ログ</td><td></td><td>相談・AIの返信・上司の対応（自動／承認／修正）</td></tr>
+          <tr><td>学習ノート</td><td></td><td>覚えたルール（NG・勝ちパターン・修正パターン・市場の学び）と状態</td></tr>
+          <tr><td>学習日報</td><td></td><td>毎晩の学び・記憶の整理・明日の予習</td></tr>
+          <tr><td>配属とフェーズ</td><td></td><td>業務ごとのフェーズと、修正なしの連続回数</td></tr>
+          <tr><td>バズの型</td><td></td><td>リール・Threadsの投稿の型（現役・要観察・アーカイブ）</td></tr>
+          <tr><td>DMカルテ</td><td></td><td>見込み客ごとのDMのやりとり（名前は伏せ字）</td></tr>
+          <tr><td>APカルテ</td><td></td><td>APごとの現状・つまずき・助言・数字の推移・文体</td></tr>
+        </tbody></table>
+      </div>
+      <div class="panel">
+        <div class="ph"><h2>MCPと外部サービス</h2><span class="en">MCP &amp; APIs</span></div>
+        <table class="data req"><tbody>
+          <tr><td>Notion MCP</td><td>夜間</td><td>相談ログ・議事録・学習ノート・学習日報・バズの型の読み書き</td></tr>
+          <tr><td>Google Calendar MCP</td><td>夜間</td><td>その日の1on1・研修の確認、翌日の会議の予習</td></tr>
+          <tr><td>Web検索</td><td>夜間</td><td>市場の最新情報・バズの型</td></tr>
+          <tr><td>LINE Messaging API</td><td>常時</td><td>相談の受信・返信・リッチメニュー・上司への承認カード</td></tr>
+          <tr><td>Claude API</td><td>常時</td><td>振り分け（Haiku）・返信（Sonnet／Haiku）・文字起こし・カルテ更新</td></tr>
+          <tr><td>Notion API</td><td>常時</td><td>ログ・カルテ・ノートの読み書き</td></tr>
+          <tr><td>GitHub Pages</td><td>常時</td><td>このページ</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== これから ========== -->
+  <div class="tab" id="tab-next" hidden>
+    <section class="panel">
+      <div class="ph"><h2>これからのアップデート</h2><span class="en">ROADMAP</span></div>
+      <div class="cards">
+        <div class="card"><h3>数字の見える化<span class="tag w">次</span></h3><p>APカルテに貯まった数字報告を、APごとの推移グラフにする。伸び悩んでいるAPがいれば上司に知らせる。</p></div>
+        <div class="card"><h3>先回りの声かけ<span class="tag w">次</span></h3><p>しばらく相談がないAPや、数字が落ちたAPに、うめ2号から声をかける。</p></div>
+        <div class="card"><h3>2つ目の業務パック<span class="tag w">次</span></h3><p>受講生サポートなど別の業務のパックを作り、同じ仕組みで動かす。</p></div>
+        <div class="card"><h3>フェーズ4「任せて安心」</h3><p>上司の確認がほぼ要らず、報告だけで回る状態を目指す（修正なし20回連続で昇格）。</p></div>
+        <div class="card"><h3>資料・アンケートづくり</h3><p>上司の議事録や相談の傾向から、研修資料やアンケートの下書き〜集計レポートまで作る。</p></div>
+        <div class="card"><h3>人格を選べる</h3><p>名前に加えて、口調やキャラクターを業務パックで選べるようにする。</p></div>
+      </div>
+    </section>
+    <section class="panel mt">
+      <div class="ph"><h2>直近で入れたもの</h2><span class="en">CHANGELOG</span></div>
+      <ul class="rm">
+        <li>12/20　LINEのリッチメニュー（相談の入口）と、APごとのカルテの自動追記</li>
+        <li>12/20　成長の記録（週ごとの正確さ・1件あたりのコスト）と、レベルの決め方の見直し</li>
+        <li>12/20　返事が途中で切れる問題を修正（返事を決まった形で受け取る方式に）</li>
+        <li>12/19　DMスクショを2回文字に起こして一致を確かめる方式と、見込み客ごとのDMカルテ</li>
+        <li>12/13　記憶の週1整理（スキル⑧）、コスト削減（振り分け・キャッシュ・業務ごとの知識の読み分け）</li>
+        <li>12/13　本番スタート（名前を「うめ2号」に）</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ========== ライブステータス ========== -->
+  <div class="tab" id="tab-status" hidden>
   <section class="grid-hero">
     <div class="hero">
       <div class="hero-top">
@@ -372,6 +602,8 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
       <div><b><i>5</i>育ってフェーズUP</b>修正なしが続くと（P2へ5回・P3へ10回・P4へ20回連続）、その業務を任せられる範囲が広がる。業務パックを差し替えれば別の業務も任せられる</div>
     </div>
   </section>
+
+  </div>
 
   <footer>
     <span>LINE Messaging API · Google Apps Script · Claude API · Notion · MCP：Notion / Google Calendar</span>
@@ -695,12 +927,32 @@ function renderLists(d) {
   }
 }
 
+/* ---------- タブ ---------- */
+function showTab() {
+  const t = (location.hash || '#about').slice(1);
+  const id = ['about', 'status', 'how', 'parts', 'next'].includes(t) ? t : 'about';
+  document.querySelectorAll('.tab').forEach(el => { el.hidden = el.id !== 'tab-' + id; });
+  document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === id));
+  if (id === 'status' && LAST) render(LAST); // 隠れている間は幅が取れないので、開いた時に描き直す
+}
+window.addEventListener('hashchange', () => { showTab(); window.scrollTo({ top: 0 }); });
+
+function renderAbout(d) {
+  $('a-consults').innerHTML = d.totals.consults + '<em>件</em>';
+  const g = d.growth || {}, wk = (g.weekly || []).filter(r => r.decided >= 5), last = wk[wk.length - 1];
+  if (last) { $('a-acc').innerHTML = last.accuracy + '<em>%</em>'; $('a-accw').textContent = md(last.day) + '〜の週（判断済み ' + last.decided + '件）'; }
+  const c = g.cost || {};
+  $('a-cost').innerHTML = c.yenPer == null ? '–' : '<em style="margin:0 2px 0 0">約</em>' + Math.round(c.yenPer) + '<em>円</em>';
+  $('a-mem').innerHTML = ((g.memory || {}).active || 0) + '<em>件</em>';
+  if (g.weekly && g.weekly[0]) $('a-since').textContent = md(g.weekly[0].day) + '週から運用中';
+}
+
 let LAST = null;
 function render(d) {
   LAST = d;
   $('ainame').textContent = d.name || 'AI新人';
   document.title = (d.name || 'AI新人') + ' ステータス';
-  renderHero(d); renderStats(d); renderSkills(d); renderGrowth(d);
+  renderHero(d); renderStats(d); renderSkills(d); renderGrowth(d); renderAbout(d);
   legend($('lg-daily'), STATUS); stacked($('c-daily'), d.daily); table($('tb-daily'), d.daily, STATUS);
   legend($('lg-growth'), KINDS); lines($('c-growth'), d.rules.growth); table($('tb-growth'), d.rules.growth, KINDS);
   renderLists(d);
@@ -728,6 +980,7 @@ async function load() {
   }
 }
 setLinks();
+showTab();
 let rz;
 window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (LAST) render(LAST); }, 150); });
 load();
